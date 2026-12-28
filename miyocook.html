@@ -32,19 +32,27 @@ h1,h2,h3,p,li{word-break:keep-all;text-wrap:pretty}
 @media (max-width:910px){section>.bx:first-child:not(:only-child){order:1}}
 @media (max-width:889px){section>.bx:only-child>div:first-child:not(:has(img)){order:1}}
 @media (max-width:760px){section{padding-left:0!important;padding-right:0!important;gap:0!important}#review .rail{margin-left:calc(-1 * clamp(28px, 3.6vw, 52px));margin-right:calc(-1 * clamp(28px, 3.6vw, 52px))}main>section:first-child{padding-top:0!important}}
-.top{position:sticky;top:0;z-index:20;background:#ffffff;border-bottom:1px solid #d5e6de;color:#999999}
-@media (max-width:760px){.top{background:transparent;border-bottom-color:transparent;color:#ffffff;text-shadow:0 0 10px rgba(0,0,0,.4)}.top>div:not(.bar){color:#999999;text-shadow:none}main>section:first-child{position:relative}main>section:first-child::before{content:'';position:absolute;z-index:1;left:0;right:0;top:0;height:120px;background:linear-gradient(rgba(0,0,0,.24),rgba(0,0,0,0));pointer-events:none}main{margin-top:-73px}main>section:first-child>div:has(>.rail){min-height:max(128vw,493px)!important}
-@supports (animation-timeline:scroll()){.top{animation:topbar linear both;animation-timeline:scroll(root);animation-range:55vw 100vw}}
-.top:has(.bar [aria-expanded="true"]){animation:none;background:#ffffff;border-bottom-color:#d5e6de;color:#999999;text-shadow:none}}
-@supports not (animation-timeline:scroll()){@media (max-width:760px){.top{position:absolute;left:0;right:0}main{margin-top:0}}}
+@media (max-width:600px){.tall{min-height:0!important;aspect-ratio:756/1344}}
+.top{position:sticky;top:0;z-index:20;background:transparent;border-bottom:1px solid transparent;color:#ffffff;text-shadow:0 0 10px rgba(0,0,0,.4)}
+.top>div:not(.bar){color:#999999;text-shadow:none}
+main{margin-top:-73px}main>section:first-child{position:relative}
+main>section:first-child::before{content:'';position:absolute;z-index:1;left:0;right:0;top:0;height:120px;background:linear-gradient(rgba(0,0,0,.24),rgba(0,0,0,0));pointer-events:none}
+@supports (animation-timeline:scroll()){.top{animation:topbar linear both;animation-timeline:scroll(root);animation-range:42vw 54vw}@media (max-width:760px){.top{animation-range:55vw 100vw}}}
+.top:has(.bar [aria-expanded="true"]){animation:none;background:#ffffff;border-bottom-color:#d5e6de;color:#999999;text-shadow:none}
+@supports not (animation-timeline:scroll()){.top{position:absolute;left:0;right:0}main{margin-top:0}}
 @keyframes topbar{to{background:#ffffff;border-bottom-color:#d5e6de;color:#999999;text-shadow:0 0 0 rgba(0,0,0,0)}}
+main>section:first-child{padding:0!important;gap:0!important;grid-template-columns:minmax(0,1fr)!important}
+main>section:first-child>div:has(>.rail){min-height:56.25vw!important}
+@media (max-width:760px){main>section:first-child>div:has(>.rail){min-height:max(128vw,493px)!important}}
+@media (min-width:761px){main>section:first-child>div:last-child{flex-direction:row!important;gap:6vw!important;padding:44px clamp(20px,2.8vw,40px)!important}main>section:first-child>div:last-child>div{flex:1 1 0;min-width:0}main>section:first-child>div:last-child>div:last-child{border-top:0!important;padding-top:0!important}}
+@media (max-width:760px){.bar nav button{letter-spacing:.01em!important;gap:6px!important}.bar>a svg{width:114px!important}}
 </style>
 </helmet>
 <div style="background: #ffffff; color: #999999; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 12.8px; line-height: 1.65">
 <header class="top">
 <div class="bar" style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; height: 72px; padding: 0 clamp(20px, 2.8vw, 40px)">
 <nav aria-label="주 메뉴" style="display: flex; gap: 36px">
-<button type="button" onClick="{{toggleShop}}" aria-expanded="{{shopOpen}}" aria-controls="shop-menu" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: inherit; text-decoration: none; gap: 8px">SHOP<svg aria-hidden="true" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1l4 4 4-4"></path></svg></button>
+<button type="button" onClick="{{toggleShop}}" aria-expanded="{{shopOpen}}" aria-controls="shop-menu" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: inherit; text-decoration: none; gap: 8px">YOUR MINT<svg aria-hidden="true" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1l4 4 4-4"></path></svg></button>
 <a class="wide" href="index.html#story" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: inherit; text-decoration: none">ABOUT</a>
 </nav>
 <a href="index.html" aria-label="mymint 홈" style="display: block; padding: 6px 0"><svg aria-hidden="true" viewBox="0 0 1000 264.2" fill="#7fd8b8" style="display: block; overflow: visible; width: 132px; height: auto"><path fill-rule="evenodd" d="M277.6 263.0C255.6 260.2 240.8 252.3 234.8 240.0C225.0 220.1 243.8 192.5 268.0 191.2C276.4 190.8 280.3 191.7 291.1 196.8C303.9 202.8 311.7 203.7 320.0 200.0C329.9 195.7 337.5 182.2 332.7 177.8C331.4 176.7 329.2 176.4 319.8 176.4C301.3 176.4 289.3 172.2 279.3 162.2C273.6 156.5 267.4 145.3 265.5 137.4C263.9 130.6 263.7 130.7 263.1 138.0C261.3 157.4 254.0 178.0 245.4 187.3C230.9 203.2 197.3 200.0 192.0 182.2C189.8 174.7 190.9 166.8 196.9 149.2C204.1 128.1 201.0 117.9 187.6 119.0C174.5 120.0 167.7 129.6 158.9 159.9C151.8 184.0 146.1 191.4 132.2 194.3C120.3 196.8 107.5 192.2 103.1 183.9C98.9 176.2 99.3 170.9 105.3 152.5C111.7 133.0 111.8 125.7 106.0 120.3C103.0 117.4 94.2 117.0 89.1 119.5C80.0 123.9 76.4 130.9 66.7 163.8C59.0 189.7 50.9 197.6 32.1 197.5C16.3 197.5 5.7 192.1 1.9 182.1C-3.7 166.9 8.3 124.2 27.1 92.7C43.1 65.8 62.1 54.0 94.0 51.3C120.2 49.1 137.6 54.8 149.6 69.6C157.9 79.7 159.6 79.8 172.1 69.9C186.8 58.2 201.3 53.5 217.3 55.3C234.4 57.3 246.6 64.6 254.2 77.5C257.3 82.9 261.8 95.3 261.8 98.7C261.8 99.9 262.2 100.8 262.6 100.8C263.0 100.8 263.4 99.6 263.4 98.2C263.4 94.4 265.6 82.5 267.2 77.7C272.1 62.5 280.8 56.0 296.2 55.9C312.0 55.7 322.2 61.5 324.4 71.8C325.2 75.7 325.0 77.5 323.1 86.7C318.9 106.6 320.5 115.1 329.2 119.7C337.8 124.2 348.3 122.0 355.2 114.2C359.4 109.3 362.8 102.1 365.9 91.5C367.3 86.5 369.1 80.1 369.9 77.2C374.5 61.3 388.9 53.8 406.7 58.0C424.6 62.2 428.4 71.2 422.4 94.5C410.6 140.1 380.1 210.2 362.6 232.1C342.7 256.9 313.4 267.6 277.6 263.0ZM925.5 204.1C904.4 201.0 891.2 188.7 887.4 168.8C885.1 156.8 886.2 144.9 891.8 121.6C897.0 100.1 896.6 98.3 884.9 95.2C876.0 92.8 871.8 82.4 875.1 71.2C877.5 63.4 883.8 58.4 892.8 57.3C903.2 56.0 907.0 52.2 909.7 40.4C913.2 25.6 918.0 20.8 931.7 18.7C942.2 17.0 953.1 19.3 957.9 24.1C962.2 28.3 962.9 31.2 962.2 41.2C961.4 53.8 963.1 55.6 976.8 56.3C989.6 57.0 994.1 59.1 997.8 66.2C1001.8 73.9 999.0 88.0 992.4 93.1C987.8 96.6 984.2 97.5 974.6 97.5C955.3 97.6 950.7 100.9 947.1 117.2C944.9 126.9 945.3 133.0 948.3 137.0C951.5 141.1 954.5 141.8 967.5 141.1C990.0 139.9 998.8 146.7 998.8 165.0C998.8 175.2 996.0 181.5 988.4 188.9C975.8 201.2 949.3 207.5 925.5 204.1ZM830.7 198.3C820.6 196.6 813.2 192.0 809.5 185.1C806.5 179.5 807.1 167.5 810.9 154.5C816.7 135.0 815.7 125.4 807.5 121.8C800.4 118.6 791.7 121.1 785.5 128.1C780.9 133.3 778.0 141.0 772.8 161.1C766.4 185.5 763.6 190.8 754.1 195.8C748.8 198.5 736.1 199.3 729.2 197.3C710.4 191.8 708.4 179.7 719.1 136.2C732.9 79.5 750.7 59.5 791.8 54.5C823.4 50.6 850.3 58.4 862.9 75.1C879.4 96.8 883.2 150.7 870.3 178.6C863.3 193.9 848.4 201.3 830.7 198.3ZM420.5 197.1C408.3 193.8 403.3 187.8 403.3 176.3C403.2 165.9 418.2 117.0 427.3 97.6C440.3 70.1 457.9 57.7 488.9 54.5C510.6 52.2 528.7 58.7 539.8 72.8C547.3 82.3 549.8 82.1 563.4 71.2C576.3 60.8 588.1 56.1 601.4 56.1C620.9 56.1 636.0 64.3 644.5 79.7C659.3 106.2 655.3 171.0 637.8 189.0C624.3 202.9 594.5 200.4 586.9 184.8C584.2 179.4 584.4 169.8 587.3 159.8C593.9 137.1 594.5 132.6 591.8 126.6C589.4 121.4 580.5 119.4 574.2 122.7C564.7 127.6 560.1 136.6 552.9 164.5C547.3 186.3 539.3 194.5 523.6 194.7C500.9 194.9 493.8 181.2 502.3 153.8C504.2 147.8 505.9 140.7 506.2 137.9C508.3 116.6 487.4 113.0 478.2 133.1C476.8 136.1 473.8 145.6 471.6 154.1C463.1 185.9 459.2 192.5 446.8 196.6C440.4 198.7 427.4 199.0 420.5 197.1ZM669.6 197.1C656.7 193.0 652.0 184.1 653.8 166.7C655.8 146.3 664.6 84.6 665.9 80.9C670.3 69.3 677.4 64.9 691.9 64.8C709.2 64.7 718.4 72.2 719.3 87.4C720.0 99.0 708.1 171.4 703.6 182.3C699.3 193.1 692.5 197.7 680.6 198.1C675.9 198.3 672.3 197.9 669.6 197.1ZM685.0 57.7C653.5 53.0 648.9 13.0 678.6 2.3C700.5 -5.6 723.4 6.3 725.0 26.4C726.6 46.6 708.0 61.1 685.0 57.7Z"></path></svg></a>
@@ -114,7 +122,7 @@ h1,h2,h3,p,li{word-break:keep-all;text-wrap:pretty}
 </div>
 </sc-if>
 </header>
-<main style="padding-bottom: 48px">
+<main>
 <section style="padding: 20px clamp(20px, 2.8vw, 40px) 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
 <div style="position: relative; min-height: clamp(420px, 46vw, 700px); border-radius: 0; overflow: hidden; background: #dfeee7">
 <div class="rail" ref="{{gRef}}" onScroll="{{gScroll}}" style="position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory">
@@ -229,97 +237,52 @@ h1,h2,h3,p,li{word-break:keep-all;text-wrap:pretty}
 </div>
 </div>
 </section>
-<section id="miyo-5" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
-<div class="bx" style="background: #f0f6f3; padding: clamp(28px, 3.2vw, 46px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: max(630px, 43.75vw)">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">POUR, MIX<br>&amp; ENJOY.</h2>
-<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">요리는 간편하게, <br>식사는 따뜻하게.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 12px; color: #999999">일본의 오차즈케처럼 따뜻한 밥 위에 한 포를 더하고 뜨거운 물을 부어 즐기는 새로운 방식의 미역국밥.</p>
-<ul style="margin: 0; padding: 0; list-style: none">
-<li style="padding: 7px 0; border-top: 1px solid #b9d6ca; font-size: 12px; line-height: 1.5"><span style="display: block; font-weight: 600">STEP 01. PREPARE</span><span style="display: block; color: #999999">따뜻한 밥을 그릇에 준비해 주세요.</span></li>
-<li style="padding: 7px 0; border-top: 1px solid #b9d6ca; font-size: 12px; line-height: 1.5"><span style="display: block; font-weight: 600">STEP 02. POUR</span><span style="display: block; color: #999999">미요쿡 미역국 한 포를 밥 위에 골고루 넣고 권장량의 뜨거운 물을 부어주세요.</span></li>
-<li style="padding: 7px 0; border-top: 1px solid #b9d6ca; font-size: 12px; line-height: 1.5"><span style="display: block; font-weight: 600">STEP 03. ENJOY</span><span style="display: block; color: #999999">미역과 고명이 충분히 부드러워지면 가볍게 저어 따뜻한 미역국밥을 즐겨주세요.</span></li>
-</ul>
-<p style="margin: 0; font-size: 12px; color: #999999">기호에 따라 참기름, 깨, 후추 등을 더해 나만의 스타일로 즐겨보세요.<br>밥 및 추가 재료는 제품 구성에 포함되지 않습니다.</p>
-</div>
-</div>
-<div style="position: relative; overflow: hidden; min-height: 380px"><img src="images-2/b04902d829.webp" alt="초록 배경에서 빨간 젓가락으로 미역을 들어 올린 미역국 그릇과 miyocook 로고" style="object-position: 50% 26%; position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover;"></div>
-</section>
-<section id="miyo-6" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px">
-<div class="bx" style="overflow: hidden; background: #a9e5cf; min-height: max(630px, 43.75vw); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr))">
-<div style="position: relative; overflow: hidden; min-height: 360px"><img src="images-2/93491892c4.webp" alt="저녁 책상에 놓인 미역국 한 그릇과 miyocook 한 포, 휴대폰을 보는 사람" style="object-position: 50% 42%; position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover;"></div>
-<div style="padding: clamp(28px, 3.2vw, 46px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 26px">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">MADE FOR YOUR<br>EVERYDAY LIFE</h2>
-<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">이런 분들의 라이프스타일에 추천해요.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<ul style="margin: 0; padding: 0; list-style: none">
-<li style="padding: 7px 0; border-top: 1px solid #6fbf9f; font-size: 12px; line-height: 1.5"><span style="display: block; font-weight: 600">SINGLE LIFE</span><span style="display: block; color: #999999">혼자 먹기 위해 매번 국을 끓이고 남은 음식을 보관하기 번거로운 분.</span></li>
-<li style="padding: 7px 0; border-top: 1px solid #6fbf9f; font-size: 12px; line-height: 1.5"><span style="display: block; font-weight: 600">BUSY MORNING</span><span style="display: block; color: #999999">바쁜 출근 준비 속에서도 간편하고 따뜻한 아침 식사를 챙기고 싶은 분.</span></li>
-<li style="padding: 7px 0; border-top: 1px solid #6fbf9f; font-size: 12px; line-height: 1.5"><span style="display: block; font-weight: 600">OFFICE LIFE</span><span style="display: block; color: #999999">직장에서도 간편하게 따뜻한 한 끼를 준비하고 싶은 분.</span></li>
-<li style="padding: 7px 0; border-top: 1px solid #6fbf9f; font-size: 12px; line-height: 1.5"><span style="display: block; font-weight: 600">TRAVEL LIFE</span><span style="display: block; color: #999999">여행지에서도 익숙하고 편안한 한식이 그리운 분.</span></li>
-<li style="padding: 7px 0; border-top: 1px solid #6fbf9f; font-size: 12px; line-height: 1.5"><span style="display: block; font-weight: 600">GIFT WITH LOVE</span><span style="display: block; color: #999999">혼자 사는 친구, 가족, 소중한 사람에게 실용적이면서도 마음이 담긴 선물을 전하고 싶은 분.</span></li>
-</ul>
-<p style="margin: 0; font-size: 12px; color: #999999; font-weight: 600">특별한 날뿐만 아니라 평범한 일상에서도 함께하는 데일리 미역국.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="miyo-7" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px">
+<section id="miyo-9" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px">
 <div class="bx" style="overflow: hidden; background: #f0f6f3; min-height: max(630px, 43.75vw); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr))">
 <div style="padding: clamp(28px, 3.2vw, 46px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 26px">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">8 PACKS<br>OF LOVE</h2>
-<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">한 번의 축하, <br>여덟 번의 따뜻한 한 끼.</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">THREE INGREDIENTS,<br>ONE PERFECT BOWL.</h2>
+<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">세 가지 재료가 완성하는 깊은 맛.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 12px; color: #999999">생일 케이크와 커피 쿠폰 대신, 소중한 사람의 일상을 챙겨주는 조금 더 특별한 선물.</p>
-<p style="margin: 0; font-size: 12px; color: #999999">선물을 받는 순간의 기쁨부터 한 포씩 꺼내 먹는 일상의 순간까지.</p>
-<p style="margin: 0; font-size: 12px; color: #999999">생일이 지나도 선물하는 사람의 따뜻한 마음이 오래도록 이어질 수 있도록 준비했습니다.</p>
+<p style="margin: 0; font-size: 12px; color: #999999">미역 본연의 풍미, 깊고 풍부한 육수, 씹는 식감을 더하는 식물성 고명.</p>
+<p style="margin: 0; font-size: 12px; color: #999999">각각의 재료가 조화롭게 어우러져 간편한 조리만으로도 <br>만족스러운 미역국 한 그릇을 완성합니다.</p>
 <ul style="margin: 0; padding: 0; list-style: none">
-<li style="padding: 6px 0; border-top: 1px solid #b9d6ca; font-size: 12px; line-height: 1.5"><span style="font-weight: 600">GIFT SET INCLUDES</span></li>
-<li style="padding: 6px 0; border-top: 1px solid #b9d6ca; font-size: 12px; line-height: 1.5">미요쿡 한 포 미역국 8EA</li>
-<li style="padding: 6px 0; border-top: 1px solid #b9d6ca; font-size: 12px; line-height: 1.5">생일 축하 메시지 카드</li>
-<li style="padding: 6px 0; border-top: 1px solid #b9d6ca; font-size: 12px; line-height: 1.5">미요쿡 시그니처 선물 패키지</li>
+<li style="padding: 7px 0; border-top: 1px solid #b9d6ca; font-size: 12px; line-height: 1.5"><span style="display: block; font-weight: 600">SEAWEED</span><span style="display: block; color: #999999">부드러운 미역</span></li>
+<li style="padding: 7px 0; border-top: 1px solid #b9d6ca; font-size: 12px; line-height: 1.5"><span style="display: block; font-weight: 600">BROTH POWDER</span><span style="display: block; color: #999999">깊은 풍미의 육수 분말</span></li>
+<li style="padding: 7px 0; border-top: 1px solid #b9d6ca; font-size: 12px; line-height: 1.5"><span style="display: block; font-weight: 600">SOY PROTEIN</span><span style="display: block; color: #999999">식감을 더하는 식물성 콩고기</span></li>
 </ul>
-<p style="margin: 0; font-size: 16px; color: #999999; font-weight: 600">12,900원 / 무료배송 예정</p>
 </div>
 </div>
-<div style="position: relative; overflow: hidden; min-height: 360px"><img src="images-1/ec9e23e9ba.webp" alt="miyocook 개별 포장이 나란히 담긴 초록색 선물 상자" style="object-position: 50% 54%; position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover;"></div>
-</div>
-</section>
-<section id="miyo-8" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
-<div style="position: relative; overflow: hidden; min-height: 380px"><img src="images-2/d408cb1d5f.webp" alt="길거리에서 miyocook 한 포를 얼굴 앞에 들고 서 있는 운동복 차림의 사람" style="object-position: 50% 13%; position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover;"></div>
-<div class="bx" style="background: #f0f6f3; padding: clamp(28px, 3.2vw, 46px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: max(630px, 43.75vw)">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">A LITTLE LOVE<br>IN EVERY MEAL.</h2>
-<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">생일 지나도 밥 잘 챙겨 먹어.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 13.6px; color: #999999">누군가의 생일을 기억하는 마음.<br>멀리 있어도 잘 지내기를 바라는 마음.<br>바쁜 하루에도 따뜻한 밥 한 끼를 챙겨 먹었으면 하는 마음.</p>
-<p style="margin: 0; font-size: 13.6px; color: #999999">미요쿡은 일상 속 작은 안부와 소중한 마음을 <br>한 그릇의 음식으로 전합니다.</p>
-<p style="margin: 0; font-size: 13.6px; color: #999999">특별한 날에는 축하를, <br>평범한 날에는 따뜻함을.</p>
-<p style="margin: 0; font-size: 13.6px; color: #999999; font-weight: 600">with love, miyocook.</p>
-</div>
+<div style="position: relative; overflow: hidden; min-height: 360px"><img src="images-2/17a136fd5a.webp" alt="검은 나무 위에 놓인 육수 분말, 식물성 콩고기, 말린 미역" style="object-position: 50% 50%; position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover;"></div>
 </div>
 </section>
+
+<section id="miyo-10" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px">
+<div class="bx" style="overflow: hidden; background: #f0f6f3; min-height: max(630px, 43.75vw); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr))">
+<div class="tall" style="position: relative; overflow: hidden; min-height: 630px; background: #f8f8f3"><img src="images-2/c53ce0ae56.webp" alt="miyocook 한 포와 미역국의 전통을 영어, 일본어, 한국어로 소개한 안내 포스터" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #f8f8f3; display: block; object-fit: contain;"></div>
+<div style="padding: clamp(28px, 3.2vw, 46px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 26px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">TRADITION REBORN AS<br>MODERN WELLNESS FOOD</h2>
+<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">한국의 전통에서 시작된 <br>새로운 웰니스 푸드.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 13.6px; color: #999999">오랜 세월 한국인의 삶과 함께해 온 미역국.</p>
+<p style="margin: 0; font-size: 13.6px; color: #999999">생명의 탄생을 축하하는 생일과 소중한 사람의 건강을 기원하는 순간마다 함께해 온 음식입니다.</p>
+<p style="margin: 0; font-size: 13.6px; color: #999999">미요쿡은 미역국에 담긴 전통적인 의미와 미역 본연의 영양적 가치를 현대적인 라이프스타일에 맞춰 재해석했습니다.</p>
+<p style="margin: 0; font-size: 13.6px; color: #999999">특별한 날에만 먹는 미역국을 넘어, 일상 속에서 나를 돌보는 새로운 웰니스 식습관으로.</p>
+<p style="margin: 0; font-size: 13.6px; font-weight: 600">KOREAN TRADITION, MODERN WELLNESS.</p>
+<p style="margin: 0; font-size: 13.6px; color: #999999">miyocook made by mymint</p>
+</div>
+</div>
+</div>
+</section>
+
+<dc-import name="Miyocook7to10" hint-size="100%,3067px"></dc-import>
 </main>
-<footer style="background: #ffffff; color: #999999; box-shadow: inset 0 1px 0 #d5e6de; padding: clamp(48px, 5vw, 72px) clamp(20px, 2.8vw, 40px) 40px; display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
-<svg aria-hidden="true" viewBox="0 0 1000 264.2" fill="#7fd8b8" style="display: block; overflow: visible; width: min(100%, 480px); height: auto"><path fill-rule="evenodd" d="M277.6 263.0C255.6 260.2 240.8 252.3 234.8 240.0C225.0 220.1 243.8 192.5 268.0 191.2C276.4 190.8 280.3 191.7 291.1 196.8C303.9 202.8 311.7 203.7 320.0 200.0C329.9 195.7 337.5 182.2 332.7 177.8C331.4 176.7 329.2 176.4 319.8 176.4C301.3 176.4 289.3 172.2 279.3 162.2C273.6 156.5 267.4 145.3 265.5 137.4C263.9 130.6 263.7 130.7 263.1 138.0C261.3 157.4 254.0 178.0 245.4 187.3C230.9 203.2 197.3 200.0 192.0 182.2C189.8 174.7 190.9 166.8 196.9 149.2C204.1 128.1 201.0 117.9 187.6 119.0C174.5 120.0 167.7 129.6 158.9 159.9C151.8 184.0 146.1 191.4 132.2 194.3C120.3 196.8 107.5 192.2 103.1 183.9C98.9 176.2 99.3 170.9 105.3 152.5C111.7 133.0 111.8 125.7 106.0 120.3C103.0 117.4 94.2 117.0 89.1 119.5C80.0 123.9 76.4 130.9 66.7 163.8C59.0 189.7 50.9 197.6 32.1 197.5C16.3 197.5 5.7 192.1 1.9 182.1C-3.7 166.9 8.3 124.2 27.1 92.7C43.1 65.8 62.1 54.0 94.0 51.3C120.2 49.1 137.6 54.8 149.6 69.6C157.9 79.7 159.6 79.8 172.1 69.9C186.8 58.2 201.3 53.5 217.3 55.3C234.4 57.3 246.6 64.6 254.2 77.5C257.3 82.9 261.8 95.3 261.8 98.7C261.8 99.9 262.2 100.8 262.6 100.8C263.0 100.8 263.4 99.6 263.4 98.2C263.4 94.4 265.6 82.5 267.2 77.7C272.1 62.5 280.8 56.0 296.2 55.9C312.0 55.7 322.2 61.5 324.4 71.8C325.2 75.7 325.0 77.5 323.1 86.7C318.9 106.6 320.5 115.1 329.2 119.7C337.8 124.2 348.3 122.0 355.2 114.2C359.4 109.3 362.8 102.1 365.9 91.5C367.3 86.5 369.1 80.1 369.9 77.2C374.5 61.3 388.9 53.8 406.7 58.0C424.6 62.2 428.4 71.2 422.4 94.5C410.6 140.1 380.1 210.2 362.6 232.1C342.7 256.9 313.4 267.6 277.6 263.0ZM925.5 204.1C904.4 201.0 891.2 188.7 887.4 168.8C885.1 156.8 886.2 144.9 891.8 121.6C897.0 100.1 896.6 98.3 884.9 95.2C876.0 92.8 871.8 82.4 875.1 71.2C877.5 63.4 883.8 58.4 892.8 57.3C903.2 56.0 907.0 52.2 909.7 40.4C913.2 25.6 918.0 20.8 931.7 18.7C942.2 17.0 953.1 19.3 957.9 24.1C962.2 28.3 962.9 31.2 962.2 41.2C961.4 53.8 963.1 55.6 976.8 56.3C989.6 57.0 994.1 59.1 997.8 66.2C1001.8 73.9 999.0 88.0 992.4 93.1C987.8 96.6 984.2 97.5 974.6 97.5C955.3 97.6 950.7 100.9 947.1 117.2C944.9 126.9 945.3 133.0 948.3 137.0C951.5 141.1 954.5 141.8 967.5 141.1C990.0 139.9 998.8 146.7 998.8 165.0C998.8 175.2 996.0 181.5 988.4 188.9C975.8 201.2 949.3 207.5 925.5 204.1ZM830.7 198.3C820.6 196.6 813.2 192.0 809.5 185.1C806.5 179.5 807.1 167.5 810.9 154.5C816.7 135.0 815.7 125.4 807.5 121.8C800.4 118.6 791.7 121.1 785.5 128.1C780.9 133.3 778.0 141.0 772.8 161.1C766.4 185.5 763.6 190.8 754.1 195.8C748.8 198.5 736.1 199.3 729.2 197.3C710.4 191.8 708.4 179.7 719.1 136.2C732.9 79.5 750.7 59.5 791.8 54.5C823.4 50.6 850.3 58.4 862.9 75.1C879.4 96.8 883.2 150.7 870.3 178.6C863.3 193.9 848.4 201.3 830.7 198.3ZM420.5 197.1C408.3 193.8 403.3 187.8 403.3 176.3C403.2 165.9 418.2 117.0 427.3 97.6C440.3 70.1 457.9 57.7 488.9 54.5C510.6 52.2 528.7 58.7 539.8 72.8C547.3 82.3 549.8 82.1 563.4 71.2C576.3 60.8 588.1 56.1 601.4 56.1C620.9 56.1 636.0 64.3 644.5 79.7C659.3 106.2 655.3 171.0 637.8 189.0C624.3 202.9 594.5 200.4 586.9 184.8C584.2 179.4 584.4 169.8 587.3 159.8C593.9 137.1 594.5 132.6 591.8 126.6C589.4 121.4 580.5 119.4 574.2 122.7C564.7 127.6 560.1 136.6 552.9 164.5C547.3 186.3 539.3 194.5 523.6 194.7C500.9 194.9 493.8 181.2 502.3 153.8C504.2 147.8 505.9 140.7 506.2 137.9C508.3 116.6 487.4 113.0 478.2 133.1C476.8 136.1 473.8 145.6 471.6 154.1C463.1 185.9 459.2 192.5 446.8 196.6C440.4 198.7 427.4 199.0 420.5 197.1ZM669.6 197.1C656.7 193.0 652.0 184.1 653.8 166.7C655.8 146.3 664.6 84.6 665.9 80.9C670.3 69.3 677.4 64.9 691.9 64.8C709.2 64.7 718.4 72.2 719.3 87.4C720.0 99.0 708.1 171.4 703.6 182.3C699.3 193.1 692.5 197.7 680.6 198.1C675.9 198.3 672.3 197.9 669.6 197.1ZM685.0 57.7C653.5 53.0 648.9 13.0 678.6 2.3C700.5 -5.6 723.4 6.3 725.0 26.4C726.6 46.6 708.0 61.1 685.0 57.7Z"></path></svg>
-<nav aria-label="하단 메뉴" style="display: flex; flex-wrap: wrap; gap: 8px 28px">
-<a href="eye-patches.html" style="color: #999999; padding: 10px 0">EYE PATCHES</a><a href="body-patches.html" style="color: #999999; padding: 10px 0">BODY PATCHES</a><a href="cooling-stick.html" style="color: #999999; padding: 10px 0">COOLING STICK</a><a href="miyocook.html" style="color: #999999; padding: 10px 0">MIYOCOOK</a><a href="#" style="color: #999999; padding: 10px 0">이용약관</a><a href="#" style="color: #999999; padding: 10px 0">개인정보처리방침</a>
-</nav>
-</div>
-<p style="margin: 0; font-size: 12px; color: #999999">상호 [상호명] · 대표 [대표자명] · 사업자등록번호 [000-00-00000] · 통신판매업신고 [신고번호] · 고객센터 [전화번호]</p>
-<p style="margin: -28px 0 0; font-size: 12px; color: #999999">가상 브랜드의 디자인 예시이며, 제품·후기·수치는 실제가 아닙니다.</p>
-</footer>
 </div>
 <helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&amp;display=swap"></helmet></x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7206}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5853}}'>
 class Component extends DCLogic {
   state = { panel: '', query: '', bag: [0, 0], shot: 0, style: 0, qty: 1, added: false };
   setRef = {};
