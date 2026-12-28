@@ -11,7 +11,7 @@
 <style>
 body{margin:0}
 @keyframes step-photo{0%{transform:translateX(100%)}5%{transform:translateX(0)}25%{transform:translateX(0)}30%{transform:translateX(-100%)}100%{transform:translateX(-100%)}}
-@keyframes step-line{0%{background-size:0 3px;color:#0c0f0e}25%{background-size:100% 3px;color:#0c0f0e}25.01%{background-size:0 3px;color:#2c5a4b}100%{background-size:0 3px;color:#2c5a4b}}
+@keyframes step-line{0%{background-size:0 3px;color:#999999}25%{background-size:100% 3px;color:#999999}25.01%{background-size:0 3px;color:#2c5a4b}100%{background-size:0 3px;color:#2c5a4b}}
 .steps .shots img{transform:translateX(100%);animation:step-photo 14s cubic-bezier(.4,0,.2,1) infinite;transition:transform .5s ease}
 .steps .shots img:nth-child(1){transform:translateX(0)}
 .steps ol li{color:#2c5a4b;cursor:default;background:linear-gradient(#0c0f0e,#0c0f0e) left top / 0 3px no-repeat;animation:step-line 14s linear infinite}
@@ -21,15 +21,15 @@ body{margin:0}
 .steps .shots img:nth-child(4),.steps ol li:nth-child(4){animation-delay:-3.5s}
 .steps:has(.shots:hover) .shots img,.steps:has(.shots:hover) ol li{animation-play-state:paused}
 .steps:has(ol li:hover) .shots img,.steps:has(ol li:hover) ol li{animation:none}
-.steps ol li:hover{color:#0c0f0e;background-size:100% 3px}
+.steps ol li:hover{color:#999999;background-size:100% 3px}
 .steps:has(ol li:hover) .shots img:nth-child(1){transform:translateX(-100%)}
 .steps:has(ol li:nth-child(1):hover) .shots img:nth-child(1),.steps:has(ol li:nth-child(2):hover) .shots img:nth-child(2),.steps:has(ol li:nth-child(3):hover) .shots img:nth-child(3),.steps:has(ol li:nth-child(4):hover) .shots img:nth-child(4){transform:translateX(0)}
-@media (prefers-reduced-motion:reduce){.steps .shots img,.steps ol li{animation:none;transition:none}.steps ol li{color:#0c0f0e}}
+@media (prefers-reduced-motion:reduce){.steps .shots img,.steps ol li{animation:none;transition:none}.steps ol li{color:#999999}}
 @keyframes part-photo{0%{transform:translateX(100%)}4%{transform:translateX(0)}16.667%{transform:translateX(0)}20.667%{transform:translateX(-100%)}100%{transform:translateX(-100%)}}
-@keyframes part-line{0%{background-size:0 3px;color:#0c0f0e}16.66%{background-size:100% 3px;color:#0c0f0e}16.67%{background-size:0 3px;color:#4c5a55}100%{background-size:0 3px;color:#4c5a55}}
+@keyframes part-line{0%{background-size:0 3px;color:#999999}16.66%{background-size:100% 3px;color:#999999}16.67%{background-size:0 3px;color:#999999}100%{background-size:0 3px;color:#999999}}
 .parts .shots img{transform:translateX(100%);animation:part-photo 18s cubic-bezier(.4,0,.2,1) infinite;transition:transform .5s ease}
 .parts .shots img:nth-child(1){transform:translateX(0)}
-.parts ul li{color:#4c5a55;cursor:default;background:linear-gradient(#0c0f0e,#0c0f0e) left top / 0 3px no-repeat;animation:part-line 18s linear infinite}
+.parts ul li{color:#999999;cursor:default;background:linear-gradient(#0c0f0e,#0c0f0e) left top / 0 3px no-repeat;animation:part-line 18s linear infinite}
 .parts .shots img:nth-child(1),.parts ul li:nth-child(1){animation-delay:-18s}
 .parts .shots img:nth-child(2),.parts ul li:nth-child(2){animation-delay:-15s}
 .parts .shots img:nth-child(3),.parts ul li:nth-child(3){animation-delay:-12s}
@@ -38,135 +38,135 @@ body{margin:0}
 .parts .shots img:nth-child(6),.parts ul li:nth-child(6){animation-delay:-3s}
 .parts:has(.shots:hover) .shots img,.parts:has(.shots:hover) ul li{animation-play-state:paused}
 .parts:has(ul li:hover) .shots img,.parts:has(ul li:hover) ul li{animation:none}
-.parts ul li:hover{color:#0c0f0e;background-size:100% 3px}
+.parts ul li:hover{color:#999999;background-size:100% 3px}
 .parts:has(ul li:hover) .shots img:nth-child(1){transform:translateX(-100%)}
 .parts:has(ul li:nth-child(1):hover) .shots img:nth-child(1),.parts:has(ul li:nth-child(2):hover) .shots img:nth-child(2),.parts:has(ul li:nth-child(3):hover) .shots img:nth-child(3),.parts:has(ul li:nth-child(4):hover) .shots img:nth-child(4),.parts:has(ul li:nth-child(5):hover) .shots img:nth-child(5),.parts:has(ul li:nth-child(6):hover) .shots img:nth-child(6){transform:translateX(0)}
-@media (prefers-reduced-motion:reduce){.parts .shots img,.parts ul li{animation:none;transition:none}.parts ul li{color:#0c0f0e}}
+@media (prefers-reduced-motion:reduce){.parts .shots img,.parts ul li{animation:none;transition:none}.parts ul li{color:#999999}}
 @media (max-width:910px){section>.bx:first-child:not(:only-child){order:1}}
 @media (max-width:889px){section>.bx:only-child>div:first-child:not(:has(img)){order:1}}
 @media (max-width:760px){section{padding-left:0!important;padding-right:0!important;gap:0!important}#review .rail{margin-left:calc(-1 * clamp(28px, 3.6vw, 52px));margin-right:calc(-1 * clamp(28px, 3.6vw, 52px))}main>section:first-child{padding-top:0!important}}
 </style>
 </helmet>
-<div style="background: #ffffff; color: #0c0f0e; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 16px; line-height: 1.65; word-break: keep-all">
+<div style="background: #ffffff; color: #999999; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 12.8px; line-height: 1.65; word-break: keep-all">
 <section id="travel" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px">
 <div class="bx" style="border-radius: 0; overflow: hidden; background: #a9e5cf; min-height: max(630px, 43.75vw); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr))">
-<div style="position: relative; min-height: 360px"><img src="images-2/070.webp" alt="비행기 안에서 가슴 위쪽에 mymint 바디패치를 붙이고 거울 사진을 찍는 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 44%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div style="position: relative; min-height: 360px"><img src="images-2/309c879629.webp" alt="비행기 안에서 가슴 위쪽에 mymint 바디패치를 붙이고 거울 사진을 찍는 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 44%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 <div style="padding: clamp(28px, 3.2vw, 46px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 26px">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: #0c0f0e">TRAVEL</p>
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">TRAVEL LIGHT,<br>CARE ANYWHERE.</h2>
-<p style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.5">여행 중 관리</p>
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #999999">TRAVEL</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">TRAVEL LIGHT,<br>CARE ANYWHERE.</h2>
+<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">여행 중 관리</p>
 </div>
-<p style="margin: 0; font-size: 17px; color: #0c0f0e">장거리 비행이나 오랜 이동이 예정된 날에도 <br>부담 없이 챙길 수 있는 휴대용 바디케어.</p>
+<p style="margin: 0; font-size: 13.6px; color: #999999">장거리 비행이나 오랜 이동이 예정된 날에도 <br>부담 없이 챙길 수 있는 휴대용 바디케어.</p>
 </div>
 </div>
 </section>
 <section id="home" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px">
 <div class="bx" style="position: relative; border-radius: 0; overflow: hidden; min-height: max(630px, 43.75vw); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); background: #f0f6f3">
 <div style="padding: clamp(28px, 3.2vw, 46px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 26px"><div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: #0c0f0e">HOME</p>
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">WIND DOWN<br>WITH MYMINT.</h2>
-<p style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.5">저녁 셀프케어</p>
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #999999">HOME</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">WIND DOWN<br>WITH MYMINT.</h2>
+<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">저녁 셀프케어</p>
 </div>
-<p style="margin: 0; font-size: 17px; color: #4c5a55">하루를 마무리하는 시간, <br>나의 몸을 돌보는 편안한 홈케어 리추얼.</p></div>
-<div style="position: relative; min-height: 360px"><img src="images-2/071.webp" alt="침대 옆 협탁에 놓인 mymint 바디패치와 상자, 수면 안대, 켜진 캠들" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 44%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<p style="margin: 0; font-size: 13.6px; color: #999999">하루를 마무리하는 시간, <br>나의 몸을 돌보는 편안한 홈케어 리추얼.</p></div>
+<div style="position: relative; min-height: 360px"><img src="images-2/ddc493bbef.webp" alt="침대 옆 협탁에 놓인 mymint 바디패치와 상자, 수면 안대, 켜진 캠들" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 44%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 </div>
 </section>
 <section id="massage" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
-<div style="position: relative; min-height: 380px; border-radius: 0; overflow: hidden"><img src="images-2/072.webp" alt="은색 쟁반 위에 놓인 mymint 바디패치 상자와 패치, 괄사 두 개, 녹차" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 47%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div style="position: relative; min-height: 380px; border-radius: 0; overflow: hidden"><img src="images-2/d40d9ef465.webp" alt="은색 쟁반 위에 놓인 mymint 바디패치 상자와 패치, 괄사 두 개, 녹차" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 47%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 <div class="bx" style="background: #f0f6f3; border-radius: 0; padding: clamp(28px, 3.2vw, 46px); display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: max(630px, 43.75vw); box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: #4c5a55">MASSAGE</p>
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">MASSAGE. PATCH.<br>RELAX.</h2>
-<p style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.5">마이민트 크라이오 스틱과 함께 완성하는 바디케어 루틴.</p>
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #999999">MASSAGE</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">MASSAGE. PATCH.<br>RELAX.</h2>
+<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">마이민트 크라이오 스틱과 함께 완성하는 바디케어 루틴.</p>
 </div>
 <ol style="margin: 0; padding: 0; list-style: none">
-<li style="display: flex; align-items: baseline; gap: 20px; padding: 14px 0; border-top: 1px solid #b9d6ca; font-size: 17px; word-break: keep-all"><span style="font-size: 22px; font-weight: 600; line-height: 1; min-width: 14px">1</span><span>괄사로 원하는 부위를 부드럽게 마사지</span></li>
-<li style="display: flex; align-items: baseline; gap: 20px; padding: 14px 0; border-top: 1px solid #b9d6ca; font-size: 17px; word-break: keep-all"><span style="font-size: 22px; font-weight: 600; line-height: 1; min-width: 14px">2</span><span>피부에 남은 오일이나 수분 제거</span></li>
-<li style="display: flex; align-items: baseline; gap: 20px; padding: 14px 0; border-top: 1px solid #b9d6ca; font-size: 17px; word-break: keep-all"><span style="font-size: 22px; font-weight: 600; line-height: 1; min-width: 14px">3</span><span>깨끗하고 건조한 피부에 바디패치 부착</span></li>
+<li style="display: flex; align-items: baseline; gap: 20px; padding: 14px 0; border-top: 1px solid #b9d6ca; font-size: 13.6px; word-break: keep-all"><span style="font-size: 17.6px; font-weight: 600; line-height: 1; min-width: 14px">1</span><span>괄사로 원하는 부위를 부드럽게 마사지</span></li>
+<li style="display: flex; align-items: baseline; gap: 20px; padding: 14px 0; border-top: 1px solid #b9d6ca; font-size: 13.6px; word-break: keep-all"><span style="font-size: 17.6px; font-weight: 600; line-height: 1; min-width: 14px">2</span><span>피부에 남은 오일이나 수분 제거</span></li>
+<li style="display: flex; align-items: baseline; gap: 20px; padding: 14px 0; border-top: 1px solid #b9d6ca; font-size: 13.6px; word-break: keep-all"><span style="font-size: 17.6px; font-weight: 600; line-height: 1; min-width: 14px">3</span><span>깨끗하고 건조한 피부에 바디패치 부착</span></li>
 </ol>
 </div>
 </section>
 <section id="multi-use" class="parts" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
 <div class="bx" style="background: #f0f6f3; border-radius: 0; padding: clamp(28px, 3.2vw, 46px); display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: max(630px, 43.75vw); box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: #4c5a55">MULTI USE</p>
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">ONE PATCH,<br>MULTIPLE WAYS.</h2>
-<p style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.5">개인의 생활 패턴에 따라 관리하고 싶은 부위를 선택하여 사용.</p>
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #999999">MULTI USE</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">ONE PATCH,<br>MULTIPLE WAYS.</h2>
+<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">개인의 생활 패턴에 따라 관리하고 싶은 부위를 선택하여 사용.</p>
 </div>
 <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px">
-<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 17px">어깨</li>
-<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 17px">팔</li>
-<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 17px">손목</li>
-<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 17px">허벅지</li>
-<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 17px">종아리</li>
-<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 17px">쇄골 주변</li>
+<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 13.6px">어깨</li>
+<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 13.6px">팔</li>
+<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 13.6px">손목</li>
+<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 13.6px">허벅지</li>
+<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 13.6px">종아리</li>
+<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 13.6px">쇄골 주변</li>
 </ul>
 </div>
-<div class="shots" style="position: relative; min-height: 380px; border-radius: 0; overflow: hidden"><img src="images-2/073.webp" alt="어깨에 별 모양 mymint 바디패치를 붙인 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 0%; box-sizing: border-box; color: #4c5a55; font-size: 15px"><img src="images-2/074.webp" alt="팔 안쪽에 별 모양 mymint 바디패치를 붙이고 누워 있는 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 20%; box-sizing: border-box; color: #4c5a55; font-size: 15px"><img src="images-2/075.webp" alt="손목에 별 모양 mymint 바디패치를 붙이고 양손을 교차한 모습" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 25%; box-sizing: border-box; color: #4c5a55; font-size: 15px"><img src="images-2/076.webp" alt="허벅지에 mymint 바디패치를 붙이고 mymint 양말을 신은 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 84%; box-sizing: border-box; color: #4c5a55; font-size: 15px"><img src="images-2/077.webp" alt="종아리에 별 모양 mymint 바디패치를 붙인 다리" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 22%; box-sizing: border-box; color: #4c5a55; font-size: 15px"><img src="images-2/078.webp" alt="쇄골 주변에 별 모양 mymint 바디패치 두 장을 붙이고 흰 가운을 입은 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 24%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div class="shots" style="position: relative; min-height: 380px; border-radius: 0; overflow: hidden"><img src="images-2/272c3b2be4.webp" alt="어깨에 별 모양 mymint 바디패치를 붙인 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 0%; box-sizing: border-box; color: #999999; font-size: 12px"><img src="images-2/3494780a0f.webp" alt="팔 안쪽에 별 모양 mymint 바디패치를 붙이고 누워 있는 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 20%; box-sizing: border-box; color: #999999; font-size: 12px"><img src="images-2/42c78e7896.webp" alt="손목에 별 모양 mymint 바디패치를 붙이고 양손을 교차한 모습" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 25%; box-sizing: border-box; color: #999999; font-size: 12px"><img src="images-2/7eacd9120e.webp" alt="허벅지에 mymint 바디패치를 붙이고 mymint 양말을 신은 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 84%; box-sizing: border-box; color: #999999; font-size: 12px"><img src="images-2/485caeb827.webp" alt="종아리에 별 모양 mymint 바디패치를 붙인 다리" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 22%; box-sizing: border-box; color: #999999; font-size: 12px"><img src="images-2/d64b277528.webp" alt="쇄골 주변에 별 모양 mymint 바디패치 두 장을 붙이고 흰 가운을 입은 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 24%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 </section>
 <section id="how-to-use" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px">
 <div class="bx steps" style="border-radius: 0; overflow: hidden; background: #a9e5cf; min-height: max(630px, 43.75vw); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr))">
-<div class="shots" style="position: relative; min-height: 360px; overflow: hidden"><img src="images-2/079.webp" alt="1단계. 흰 수건으로 다리의 물기를 닦아 피부를 건조시키는 모습" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 50%; box-sizing: border-box; color: #4c5a55; font-size: 15px"><img src="images-2/080.webp" alt="2단계. 투명 필름에서 별 모양 mymint 바디패치를 떼어내는 손" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; box-sizing: border-box; color: #4c5a55; font-size: 15px"><img src="images-2/081.webp" alt="3단계. 쇄골 아래에 붙인 별 모양 mymint 바디패치" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; box-sizing: border-box; color: #4c5a55; font-size: 15px"><img src="images-2/082.webp" alt="4단계. 쇄골 아래에 붙인 mymint 바디패치를 손으로 부드럽게 떼어내는 모습" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div class="shots" style="position: relative; min-height: 360px; overflow: hidden"><img src="images-2/8361581a3d.webp" alt="1단계. 흰 수건으로 다리의 물기를 닦아 피부를 건조시키는 모습" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 50%; box-sizing: border-box; color: #999999; font-size: 12px"><img src="images-2/8221367237.webp" alt="2단계. 투명 필름에서 별 모양 mymint 바디패치를 떼어내는 손" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; box-sizing: border-box; color: #999999; font-size: 12px"><img src="images-2/112ebfa0e2.webp" alt="3단계. 쇄골 아래에 붙인 별 모양 mymint 바디패치" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; box-sizing: border-box; color: #999999; font-size: 12px"><img src="images-2/8fdd482977.webp" alt="4단계. 쇄골 아래에 붙인 mymint 바디패치를 손으로 부드럽게 떼어내는 모습" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 <div style="padding: clamp(28px, 3.2vw, 46px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 26px">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: #0c0f0e">HOW TO USE</p>
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">PEEL. STICK. GO.</h2>
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #999999">HOW TO USE</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">PEEL. STICK. GO.</h2>
 </div>
 <div style="width: 100%"><ol style="margin: 0; padding: 0; list-style: none">
-<li style="display: flex; align-items: baseline; gap: 20px; padding: 14px 0; border-top: 1px solid #6fbf9f; font-size: 17px; word-break: keep-all"><span style="font-size: 22px; font-weight: 600; line-height: 1; min-width: 14px">1</span><span>부착할 부위의 피부를 깨끗이 씻어 완전히 건조된 피부에 사용합니다</span></li>
-<li style="display: flex; align-items: baseline; gap: 20px; padding: 14px 0; border-top: 1px solid #6fbf9f; font-size: 17px; word-break: keep-all"><span style="font-size: 22px; font-weight: 600; line-height: 1; min-width: 14px">2</span><span>패치의 보호 필름을 제거합니다.</span></li>
-<li style="display: flex; align-items: baseline; gap: 20px; padding: 14px 0; border-top: 1px solid #6fbf9f; font-size: 17px; word-break: keep-all"><span style="font-size: 22px; font-weight: 600; line-height: 1; min-width: 14px">3</span><span>원하는 부위에 부착합니다.</span></li>
-<li style="display: flex; align-items: baseline; gap: 20px; padding: 14px 0; border-top: 1px solid #6fbf9f; font-size: 17px; word-break: keep-all"><span style="font-size: 22px; font-weight: 600; line-height: 1; min-width: 14px">4</span><span>권장 사용 시간이 지나면 부드럽게 제거합니다.</span></li>
+<li style="display: flex; align-items: baseline; gap: 20px; padding: 14px 0; border-top: 1px solid #6fbf9f; font-size: 13.6px; word-break: keep-all"><span style="font-size: 17.6px; font-weight: 600; line-height: 1; min-width: 14px">1</span><span>부착할 부위의 피부를 깨끗이 씻어 완전히 건조된 피부에 사용합니다</span></li>
+<li style="display: flex; align-items: baseline; gap: 20px; padding: 14px 0; border-top: 1px solid #6fbf9f; font-size: 13.6px; word-break: keep-all"><span style="font-size: 17.6px; font-weight: 600; line-height: 1; min-width: 14px">2</span><span>패치의 보호 필름을 제거합니다.</span></li>
+<li style="display: flex; align-items: baseline; gap: 20px; padding: 14px 0; border-top: 1px solid #6fbf9f; font-size: 13.6px; word-break: keep-all"><span style="font-size: 17.6px; font-weight: 600; line-height: 1; min-width: 14px">3</span><span>원하는 부위에 부착합니다.</span></li>
+<li style="display: flex; align-items: baseline; gap: 20px; padding: 14px 0; border-top: 1px solid #6fbf9f; font-size: 13.6px; word-break: keep-all"><span style="font-size: 17.6px; font-weight: 600; line-height: 1; min-width: 14px">4</span><span>권장 사용 시간이 지나면 부드럽게 제거합니다.</span></li>
 </ol></div>
 </div>
 </div>
 </section>
 <section id="reviews" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px">
 <div style="position: relative">
-<img src="images-2/083.webp" alt="REAL REVIEW 연출된 예시 후기. 피부 밀착력: 굴곡이 있는 부위에도 잘 밀착되는 느낌이에요. 활동 중 착용 편의성: 움직일 때도 부담 없이 착용할 수 있었어요. 제거 시 사용감: 떼어낼 때도 간편하고 깔끔한 느낌이었어요. 디자인 만족도: 민트 컬러와 스파클 모양이 예뻐서 외출할 때도 좋아요. 구매 의향: 매일의 바디케어 루틴으로 꾸준히 사용하고 싶어요." style="display: block; width: 100%; height: auto; aspect-ratio: 1671 / 941; background: #a5cbbd">
-<p style="position: absolute; left: 0; right: 0; top: 21%; margin: 0; text-align: center; font-size: clamp(10px, 1.25vw, 20px); font-weight: 500; line-height: 1.5; color: #0c0f0e">연출된 예시 후기이며, 실제 구매자의 후기가 아닙니다.</p>
+<img src="images-2/e47ab585d6.webp" alt="REAL REVIEW 연출된 예시 후기. 피부 밀착력: 굴곡이 있는 부위에도 잘 밀착되는 느낌이에요. 활동 중 착용 편의성: 움직일 때도 부담 없이 착용할 수 있었어요. 제거 시 사용감: 떼어낼 때도 간편하고 깔끔한 느낌이었어요. 디자인 만족도: 민트 컬러와 스파클 모양이 예뻐서 외출할 때도 좋아요. 구매 의향: 매일의 바디케어 루틴으로 꾸준히 사용하고 싶어요." style="display: block; width: 100%; height: auto; aspect-ratio: 1671 / 941; background: #a5cbbd">
+<p style="position: absolute; left: 0; right: 0; top: 21%; margin: 0; text-align: center; font-size: clamp(10px, 1vw, 16px); font-weight: 500; line-height: 1.5; color: #999999">연출된 예시 후기이며, 실제 구매자의 후기가 아닙니다.</p>
 </div>
 </section>
 <section id="product-info" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
-<div style="position: relative; min-height: 380px; border-radius: 0; overflow: hidden"><img src="images-2/084.webp" alt="배에 mymint 바디패치를 붙이고 요가 매트에 앉은 모델 앞에 놓인 mymint 제품 상자와 덤벨" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 84%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div style="position: relative; min-height: 380px; border-radius: 0; overflow: hidden"><img src="images-2/772a140d76.webp" alt="배에 mymint 바디패치를 붙이고 요가 매트에 앉은 모델 앞에 놓인 mymint 제품 상자와 덤벨" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 84%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 <div class="bx" style="background: #f0f6f3; border-radius: 0; padding: clamp(28px, 3.2vw, 46px); display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: max(630px, 43.75vw); box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: #4c5a55">PRODUCT INFO</p>
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">제품 구성 및 <br>상세 정보</h2>
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #999999">PRODUCT INFO</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">제품 구성 및 <br>상세 정보</h2>
 </div>
-<div style="width: 100%"><dl style="margin: 0"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 24px; padding: 9px 0; border-top: 1px solid #b9d6ca; font-size: 17px"><dt style="font-weight: 500">제품명</dt><dd style="margin: 0; font-weight: 600; white-space: nowrap; color: #0c0f0e">MYMINT BODY PATCH</dd></div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 24px; padding: 9px 0; border-top: 1px solid #b9d6ca; font-size: 17px"><dt style="font-weight: 500">패치 크기</dt><dd style="margin: 0; font-weight: 600; white-space: nowrap; color: #0c0f0e">[크기]</dd></div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 24px; padding: 9px 0; border-top: 1px solid #b9d6ca; font-size: 17px"><dt style="font-weight: 500">제품 구성 및 매수</dt><dd style="margin: 0; font-weight: 600; white-space: nowrap; color: #0c0f0e">[매수]</dd></div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 24px; padding: 9px 0; border-top: 1px solid #b9d6ca; font-size: 17px"><dt style="font-weight: 500">원단 및 주요 성분</dt><dd style="margin: 0; font-weight: 600; white-space: nowrap; color: #0c0f0e">[원단, 성분]</dd></div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 24px; padding: 9px 0; border-top: 1px solid #b9d6ca; font-size: 17px"><dt style="font-weight: 500">권장 사용 시간</dt><dd style="margin: 0; font-weight: 600; white-space: nowrap; color: #0c0f0e">[시간]</dd></div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 24px; padding: 9px 0; border-top: 1px solid #b9d6ca; font-size: 17px"><dt style="font-weight: 500">보관 방법</dt><dd style="margin: 0; font-weight: 600; white-space: nowrap; color: #0c0f0e">[보관 방법]</dd></div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 24px; padding: 9px 0; border-top: 1px solid #b9d6ca; font-size: 17px"><dt style="font-weight: 500">사용 시 주의사항</dt><dd style="margin: 0; font-weight: 600; white-space: nowrap; color: #0c0f0e">[주의사항]</dd></div></dl></div>
+<div style="width: 100%"><dl style="margin: 0"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 24px; padding: 9px 0; border-top: 1px solid #b9d6ca; font-size: 13.6px"><dt style="font-weight: 500">제품명</dt><dd style="margin: 0; font-weight: 600; white-space: nowrap; color: #999999">MYMINT BODY PATCH</dd></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 24px; padding: 9px 0; border-top: 1px solid #b9d6ca; font-size: 13.6px"><dt style="font-weight: 500">패치 크기</dt><dd style="margin: 0; font-weight: 600; white-space: nowrap; color: #999999">[크기]</dd></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 24px; padding: 9px 0; border-top: 1px solid #b9d6ca; font-size: 13.6px"><dt style="font-weight: 500">제품 구성 및 매수</dt><dd style="margin: 0; font-weight: 600; white-space: nowrap; color: #999999">[매수]</dd></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 24px; padding: 9px 0; border-top: 1px solid #b9d6ca; font-size: 13.6px"><dt style="font-weight: 500">원단 및 주요 성분</dt><dd style="margin: 0; font-weight: 600; white-space: nowrap; color: #999999">[원단, 성분]</dd></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 24px; padding: 9px 0; border-top: 1px solid #b9d6ca; font-size: 13.6px"><dt style="font-weight: 500">권장 사용 시간</dt><dd style="margin: 0; font-weight: 600; white-space: nowrap; color: #999999">[시간]</dd></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 24px; padding: 9px 0; border-top: 1px solid #b9d6ca; font-size: 13.6px"><dt style="font-weight: 500">보관 방법</dt><dd style="margin: 0; font-weight: 600; white-space: nowrap; color: #999999">[보관 방법]</dd></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 24px; padding: 9px 0; border-top: 1px solid #b9d6ca; font-size: 13.6px"><dt style="font-weight: 500">사용 시 주의사항</dt><dd style="margin: 0; font-weight: 600; white-space: nowrap; color: #999999">[주의사항]</dd></div></dl></div>
 </div>
 </section>
 <section id="closing" style="padding: 48px clamp(20px, 2.8vw, 40px) 48px; scroll-margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
 <div class="bx" style="background: #f0f6f3; border-radius: 0; padding: clamp(28px, 3.2vw, 46px); display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: max(630px, 43.75vw); box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">MY STEP,<br>MY MINT.</h2>
-<p style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.5">매일의 움직임 속에서 <br>나를 돌보는 작은 습관.</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">MY STEP,<br>MY MINT.</h2>
+<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">매일의 움직임 속에서 <br>나를 돌보는 작은 습관.</p>
 </div>
-<p style="margin: 0; font-size: 17px; font-weight: 600">MYMINT BODY PATCH</p>
+<p style="margin: 0; font-size: 13.6px; font-weight: 600">MYMINT BODY PATCH</p>
 </div>
-<div style="position: relative; min-height: 380px; border-radius: 0; overflow: hidden"><img src="images-2/085.webp" alt="팔과 허벅지에 mymint 바디패치를 붙이고 발을 잡아 올려 스트레칭하는 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 21%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div style="position: relative; min-height: 380px; border-radius: 0; overflow: hidden"><img src="images-2/2c2ec7b77c.webp" alt="팔과 허벅지에 mymint 바디패치를 붙이고 발을 잡아 올려 스트레칭하는 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 21%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 </section>
-<footer style="background: #ffffff; color: #0c0f0e; box-shadow: inset 0 1px 0 #d5e6de; padding: clamp(48px, 5vw, 72px) clamp(20px, 2.8vw, 40px) 40px; display: flex; flex-direction: column; gap: 48px">
+<footer style="background: #ffffff; color: #999999; box-shadow: inset 0 1px 0 #d5e6de; padding: clamp(48px, 5vw, 72px) clamp(20px, 2.8vw, 40px) 40px; display: flex; flex-direction: column; gap: 48px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
 <svg aria-hidden="true" viewBox="0 0 1000 264.2" fill="#7fd8b8" style="display: block; overflow: visible; width: min(100%, 480px); height: auto"><path fill-rule="evenodd" d="M277.6 263.0C255.6 260.2 240.8 252.3 234.8 240.0C225.0 220.1 243.8 192.5 268.0 191.2C276.4 190.8 280.3 191.7 291.1 196.8C303.9 202.8 311.7 203.7 320.0 200.0C329.9 195.7 337.5 182.2 332.7 177.8C331.4 176.7 329.2 176.4 319.8 176.4C301.3 176.4 289.3 172.2 279.3 162.2C273.6 156.5 267.4 145.3 265.5 137.4C263.9 130.6 263.7 130.7 263.1 138.0C261.3 157.4 254.0 178.0 245.4 187.3C230.9 203.2 197.3 200.0 192.0 182.2C189.8 174.7 190.9 166.8 196.9 149.2C204.1 128.1 201.0 117.9 187.6 119.0C174.5 120.0 167.7 129.6 158.9 159.9C151.8 184.0 146.1 191.4 132.2 194.3C120.3 196.8 107.5 192.2 103.1 183.9C98.9 176.2 99.3 170.9 105.3 152.5C111.7 133.0 111.8 125.7 106.0 120.3C103.0 117.4 94.2 117.0 89.1 119.5C80.0 123.9 76.4 130.9 66.7 163.8C59.0 189.7 50.9 197.6 32.1 197.5C16.3 197.5 5.7 192.1 1.9 182.1C-3.7 166.9 8.3 124.2 27.1 92.7C43.1 65.8 62.1 54.0 94.0 51.3C120.2 49.1 137.6 54.8 149.6 69.6C157.9 79.7 159.6 79.8 172.1 69.9C186.8 58.2 201.3 53.5 217.3 55.3C234.4 57.3 246.6 64.6 254.2 77.5C257.3 82.9 261.8 95.3 261.8 98.7C261.8 99.9 262.2 100.8 262.6 100.8C263.0 100.8 263.4 99.6 263.4 98.2C263.4 94.4 265.6 82.5 267.2 77.7C272.1 62.5 280.8 56.0 296.2 55.9C312.0 55.7 322.2 61.5 324.4 71.8C325.2 75.7 325.0 77.5 323.1 86.7C318.9 106.6 320.5 115.1 329.2 119.7C337.8 124.2 348.3 122.0 355.2 114.2C359.4 109.3 362.8 102.1 365.9 91.5C367.3 86.5 369.1 80.1 369.9 77.2C374.5 61.3 388.9 53.8 406.7 58.0C424.6 62.2 428.4 71.2 422.4 94.5C410.6 140.1 380.1 210.2 362.6 232.1C342.7 256.9 313.4 267.6 277.6 263.0ZM925.5 204.1C904.4 201.0 891.2 188.7 887.4 168.8C885.1 156.8 886.2 144.9 891.8 121.6C897.0 100.1 896.6 98.3 884.9 95.2C876.0 92.8 871.8 82.4 875.1 71.2C877.5 63.4 883.8 58.4 892.8 57.3C903.2 56.0 907.0 52.2 909.7 40.4C913.2 25.6 918.0 20.8 931.7 18.7C942.2 17.0 953.1 19.3 957.9 24.1C962.2 28.3 962.9 31.2 962.2 41.2C961.4 53.8 963.1 55.6 976.8 56.3C989.6 57.0 994.1 59.1 997.8 66.2C1001.8 73.9 999.0 88.0 992.4 93.1C987.8 96.6 984.2 97.5 974.6 97.5C955.3 97.6 950.7 100.9 947.1 117.2C944.9 126.9 945.3 133.0 948.3 137.0C951.5 141.1 954.5 141.8 967.5 141.1C990.0 139.9 998.8 146.7 998.8 165.0C998.8 175.2 996.0 181.5 988.4 188.9C975.8 201.2 949.3 207.5 925.5 204.1ZM830.7 198.3C820.6 196.6 813.2 192.0 809.5 185.1C806.5 179.5 807.1 167.5 810.9 154.5C816.7 135.0 815.7 125.4 807.5 121.8C800.4 118.6 791.7 121.1 785.5 128.1C780.9 133.3 778.0 141.0 772.8 161.1C766.4 185.5 763.6 190.8 754.1 195.8C748.8 198.5 736.1 199.3 729.2 197.3C710.4 191.8 708.4 179.7 719.1 136.2C732.9 79.5 750.7 59.5 791.8 54.5C823.4 50.6 850.3 58.4 862.9 75.1C879.4 96.8 883.2 150.7 870.3 178.6C863.3 193.9 848.4 201.3 830.7 198.3ZM420.5 197.1C408.3 193.8 403.3 187.8 403.3 176.3C403.2 165.9 418.2 117.0 427.3 97.6C440.3 70.1 457.9 57.7 488.9 54.5C510.6 52.2 528.7 58.7 539.8 72.8C547.3 82.3 549.8 82.1 563.4 71.2C576.3 60.8 588.1 56.1 601.4 56.1C620.9 56.1 636.0 64.3 644.5 79.7C659.3 106.2 655.3 171.0 637.8 189.0C624.3 202.9 594.5 200.4 586.9 184.8C584.2 179.4 584.4 169.8 587.3 159.8C593.9 137.1 594.5 132.6 591.8 126.6C589.4 121.4 580.5 119.4 574.2 122.7C564.7 127.6 560.1 136.6 552.9 164.5C547.3 186.3 539.3 194.5 523.6 194.7C500.9 194.9 493.8 181.2 502.3 153.8C504.2 147.8 505.9 140.7 506.2 137.9C508.3 116.6 487.4 113.0 478.2 133.1C476.8 136.1 473.8 145.6 471.6 154.1C463.1 185.9 459.2 192.5 446.8 196.6C440.4 198.7 427.4 199.0 420.5 197.1ZM669.6 197.1C656.7 193.0 652.0 184.1 653.8 166.7C655.8 146.3 664.6 84.6 665.9 80.9C670.3 69.3 677.4 64.9 691.9 64.8C709.2 64.7 718.4 72.2 719.3 87.4C720.0 99.0 708.1 171.4 703.6 182.3C699.3 193.1 692.5 197.7 680.6 198.1C675.9 198.3 672.3 197.9 669.6 197.1ZM685.0 57.7C653.5 53.0 648.9 13.0 678.6 2.3C700.5 -5.6 723.4 6.3 725.0 26.4C726.6 46.6 708.0 61.1 685.0 57.7Z"></path></svg>
 <nav aria-label="하단 메뉴" style="display: flex; flex-wrap: wrap; gap: 8px 28px">
-<a href="eye-patches.html" style="color: #0c0f0e; padding: 10px 0">EYE PATCHES</a><a href="body-patches.html" style="color: #0c0f0e; padding: 10px 0">BODY PATCHES</a><a href="cooling-stick.html" style="color: #0c0f0e; padding: 10px 0">COOLING STICK</a><a href="#" style="color: #0c0f0e; padding: 10px 0">이용약관</a><a href="#" style="color: #0c0f0e; padding: 10px 0">개인정보처리방침</a>
+<a href="eye-patches.html" style="color: #999999; padding: 10px 0">EYE PATCHES</a><a href="body-patches.html" style="color: #999999; padding: 10px 0">BODY PATCHES</a><a href="cooling-stick.html" style="color: #999999; padding: 10px 0">COOLING STICK</a><a href="miyocook.html" style="color: #999999; padding: 10px 0">MIYOCOOK</a><a href="#" style="color: #999999; padding: 10px 0">이용약관</a><a href="#" style="color: #999999; padding: 10px 0">개인정보처리방침</a>
 </nav>
 </div>
-<p style="margin: 0; font-size: 14px; color: #0c0f0e">상호 [상호명] · 대표 [대표자명] · 사업자등록번호 [000-00-00000] · 통신판매업신고 [신고번호] · 고객센터 [전화번호]</p>
-<p style="margin: -28px 0 0; font-size: 14px; color: #0c0f0e">가상 브랜드의 디자인 예시이며, 제품·후기·수치는 실제가 아닙니다.</p>
+<p style="margin: 0; font-size: 12px; color: #999999">상호 [상호명] · 대표 [대표자명] · 사업자등록번호 [000-00-00000] · 통신판매업신고 [신고번호] · 고객센터 [전화번호]</p>
+<p style="margin: -28px 0 0; font-size: 12px; color: #999999">가상 브랜드의 디자인 예시이며, 제품·후기·수치는 실제가 아닙니다.</p>
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5917}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5914}}'>
 class Component extends DCLogic {}
 </script>
 </body>

@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&amp;family=Fredoka:wght@500;600&amp;display=swap">
 <style>
 body{margin:0}
-a{color:#0c0f0e}a:hover{color:#2a6b57}
+a{color:#999999}a:hover{color:#2a6b57}
 button{font:inherit;color:inherit;cursor:pointer}
 h1,h2,h3,p,li{word-break:keep-all;text-wrap:pretty}
 :focus-visible{outline:2px solid #2a6b57;outline-offset:3px}
@@ -22,7 +22,7 @@ h1,h2,h3,p,li{word-break:keep-all;text-wrap:pretty}
 @media (min-width:761px){.narrow{display:none!important}}
 @media (max-width:911px){.bx{min-height:0!important}}
 .kw p{margin:0;padding-bottom:8px;color:#4a7a6a;cursor:default;background:linear-gradient(#0c0f0e,#0c0f0e) left bottom / 0 4px no-repeat;transition:background-size .35s ease,color .25s ease}
-.kw p:first-child,.kw p:hover{color:#0c0f0e;background-size:100% 4px}
+.kw p:first-child,.kw p:hover{color:#999999;background-size:100% 4px}
 .kw:has(p:hover) p:not(:hover){color:#4a7a6a;background-size:0 4px}
 @media (prefers-reduced-motion:reduce){.kw p{transition:none}}
 @media (max-width:760px){.wide{display:none!important}}
@@ -32,40 +32,50 @@ h1,h2,h3,p,li{word-break:keep-all;text-wrap:pretty}
 @media (max-width:910px){section>.bx:first-child:not(:only-child){order:1}}
 @media (max-width:889px){section>.bx:only-child>div:first-child:not(:has(img)){order:1}}
 @media (max-width:760px){section{padding-left:0!important;padding-right:0!important;gap:0!important}#review .rail{margin-left:calc(-1 * clamp(28px, 3.6vw, 52px));margin-right:calc(-1 * clamp(28px, 3.6vw, 52px))}main>section:first-child{padding-top:0!important}}
+.top{position:sticky;top:0;z-index:20;background:#ffffff;border-bottom:1px solid #d5e6de;color:#999999}
+@media (max-width:760px){.top{background:transparent;border-bottom-color:transparent;color:#ffffff;text-shadow:0 0 10px rgba(0,0,0,.4)}.top>div:not(.bar){color:#999999;text-shadow:none}main>section:first-child{position:relative}main>section:first-child::before{content:'';position:absolute;z-index:1;left:0;right:0;top:0;height:120px;background:linear-gradient(rgba(0,0,0,.24),rgba(0,0,0,0));pointer-events:none}main{margin-top:-73px}main>section:first-child>div:has(>.rail){min-height:max(128vw,493px)!important}
+@supports (animation-timeline:scroll()){.top{animation:topbar linear both;animation-timeline:scroll(root);animation-range:55vw 100vw}}
+.top:has(.bar [aria-expanded="true"]){animation:none;background:#ffffff;border-bottom-color:#d5e6de;color:#999999;text-shadow:none}}
+@supports not (animation-timeline:scroll()){@media (max-width:760px){.top{position:absolute;left:0;right:0}main{margin-top:0}}}
+@keyframes topbar{to{background:#ffffff;border-bottom-color:#d5e6de;color:#999999;text-shadow:0 0 0 rgba(0,0,0,0)}}
 </style>
 </helmet>
-<div style="background: #ffffff; color: #0c0f0e; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 16px; line-height: 1.65">
-<header style="position: sticky; top: 0; z-index: 20; background: #ffffff; border-bottom: 1px solid #d5e6de">
-<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; height: 72px; padding: 0 clamp(20px, 2.8vw, 40px)">
+<div style="background: #ffffff; color: #999999; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 12.8px; line-height: 1.65">
+<header class="top">
+<div class="bar" style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; height: 72px; padding: 0 clamp(20px, 2.8vw, 40px)">
 <nav aria-label="주 메뉴" style="display: flex; gap: 36px">
-<button type="button" onClick="{{toggleShop}}" aria-expanded="{{shopOpen}}" aria-controls="shop-menu" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 500; letter-spacing: .04em; color: #0c0f0e; text-decoration: none; gap: 8px">SHOP<svg aria-hidden="true" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1l4 4 4-4"></path></svg></button>
-<a class="wide" href="index.html#story" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 500; letter-spacing: .04em; color: #0c0f0e; text-decoration: none">ABOUT</a>
+<button type="button" onClick="{{toggleShop}}" aria-expanded="{{shopOpen}}" aria-controls="shop-menu" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: inherit; text-decoration: none; gap: 8px">SHOP<svg aria-hidden="true" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1l4 4 4-4"></path></svg></button>
+<a class="wide" href="index.html#story" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: inherit; text-decoration: none">ABOUT</a>
 </nav>
 <a href="index.html" aria-label="mymint 홈" style="display: block; padding: 6px 0"><svg aria-hidden="true" viewBox="0 0 1000 264.2" fill="#7fd8b8" style="display: block; overflow: visible; width: 132px; height: auto"><path fill-rule="evenodd" d="M277.6 263.0C255.6 260.2 240.8 252.3 234.8 240.0C225.0 220.1 243.8 192.5 268.0 191.2C276.4 190.8 280.3 191.7 291.1 196.8C303.9 202.8 311.7 203.7 320.0 200.0C329.9 195.7 337.5 182.2 332.7 177.8C331.4 176.7 329.2 176.4 319.8 176.4C301.3 176.4 289.3 172.2 279.3 162.2C273.6 156.5 267.4 145.3 265.5 137.4C263.9 130.6 263.7 130.7 263.1 138.0C261.3 157.4 254.0 178.0 245.4 187.3C230.9 203.2 197.3 200.0 192.0 182.2C189.8 174.7 190.9 166.8 196.9 149.2C204.1 128.1 201.0 117.9 187.6 119.0C174.5 120.0 167.7 129.6 158.9 159.9C151.8 184.0 146.1 191.4 132.2 194.3C120.3 196.8 107.5 192.2 103.1 183.9C98.9 176.2 99.3 170.9 105.3 152.5C111.7 133.0 111.8 125.7 106.0 120.3C103.0 117.4 94.2 117.0 89.1 119.5C80.0 123.9 76.4 130.9 66.7 163.8C59.0 189.7 50.9 197.6 32.1 197.5C16.3 197.5 5.7 192.1 1.9 182.1C-3.7 166.9 8.3 124.2 27.1 92.7C43.1 65.8 62.1 54.0 94.0 51.3C120.2 49.1 137.6 54.8 149.6 69.6C157.9 79.7 159.6 79.8 172.1 69.9C186.8 58.2 201.3 53.5 217.3 55.3C234.4 57.3 246.6 64.6 254.2 77.5C257.3 82.9 261.8 95.3 261.8 98.7C261.8 99.9 262.2 100.8 262.6 100.8C263.0 100.8 263.4 99.6 263.4 98.2C263.4 94.4 265.6 82.5 267.2 77.7C272.1 62.5 280.8 56.0 296.2 55.9C312.0 55.7 322.2 61.5 324.4 71.8C325.2 75.7 325.0 77.5 323.1 86.7C318.9 106.6 320.5 115.1 329.2 119.7C337.8 124.2 348.3 122.0 355.2 114.2C359.4 109.3 362.8 102.1 365.9 91.5C367.3 86.5 369.1 80.1 369.9 77.2C374.5 61.3 388.9 53.8 406.7 58.0C424.6 62.2 428.4 71.2 422.4 94.5C410.6 140.1 380.1 210.2 362.6 232.1C342.7 256.9 313.4 267.6 277.6 263.0ZM925.5 204.1C904.4 201.0 891.2 188.7 887.4 168.8C885.1 156.8 886.2 144.9 891.8 121.6C897.0 100.1 896.6 98.3 884.9 95.2C876.0 92.8 871.8 82.4 875.1 71.2C877.5 63.4 883.8 58.4 892.8 57.3C903.2 56.0 907.0 52.2 909.7 40.4C913.2 25.6 918.0 20.8 931.7 18.7C942.2 17.0 953.1 19.3 957.9 24.1C962.2 28.3 962.9 31.2 962.2 41.2C961.4 53.8 963.1 55.6 976.8 56.3C989.6 57.0 994.1 59.1 997.8 66.2C1001.8 73.9 999.0 88.0 992.4 93.1C987.8 96.6 984.2 97.5 974.6 97.5C955.3 97.6 950.7 100.9 947.1 117.2C944.9 126.9 945.3 133.0 948.3 137.0C951.5 141.1 954.5 141.8 967.5 141.1C990.0 139.9 998.8 146.7 998.8 165.0C998.8 175.2 996.0 181.5 988.4 188.9C975.8 201.2 949.3 207.5 925.5 204.1ZM830.7 198.3C820.6 196.6 813.2 192.0 809.5 185.1C806.5 179.5 807.1 167.5 810.9 154.5C816.7 135.0 815.7 125.4 807.5 121.8C800.4 118.6 791.7 121.1 785.5 128.1C780.9 133.3 778.0 141.0 772.8 161.1C766.4 185.5 763.6 190.8 754.1 195.8C748.8 198.5 736.1 199.3 729.2 197.3C710.4 191.8 708.4 179.7 719.1 136.2C732.9 79.5 750.7 59.5 791.8 54.5C823.4 50.6 850.3 58.4 862.9 75.1C879.4 96.8 883.2 150.7 870.3 178.6C863.3 193.9 848.4 201.3 830.7 198.3ZM420.5 197.1C408.3 193.8 403.3 187.8 403.3 176.3C403.2 165.9 418.2 117.0 427.3 97.6C440.3 70.1 457.9 57.7 488.9 54.5C510.6 52.2 528.7 58.7 539.8 72.8C547.3 82.3 549.8 82.1 563.4 71.2C576.3 60.8 588.1 56.1 601.4 56.1C620.9 56.1 636.0 64.3 644.5 79.7C659.3 106.2 655.3 171.0 637.8 189.0C624.3 202.9 594.5 200.4 586.9 184.8C584.2 179.4 584.4 169.8 587.3 159.8C593.9 137.1 594.5 132.6 591.8 126.6C589.4 121.4 580.5 119.4 574.2 122.7C564.7 127.6 560.1 136.6 552.9 164.5C547.3 186.3 539.3 194.5 523.6 194.7C500.9 194.9 493.8 181.2 502.3 153.8C504.2 147.8 505.9 140.7 506.2 137.9C508.3 116.6 487.4 113.0 478.2 133.1C476.8 136.1 473.8 145.6 471.6 154.1C463.1 185.9 459.2 192.5 446.8 196.6C440.4 198.7 427.4 199.0 420.5 197.1ZM669.6 197.1C656.7 193.0 652.0 184.1 653.8 166.7C655.8 146.3 664.6 84.6 665.9 80.9C670.3 69.3 677.4 64.9 691.9 64.8C709.2 64.7 718.4 72.2 719.3 87.4C720.0 99.0 708.1 171.4 703.6 182.3C699.3 193.1 692.5 197.7 680.6 198.1C675.9 198.3 672.3 197.9 669.6 197.1ZM685.0 57.7C653.5 53.0 648.9 13.0 678.6 2.3C700.5 -5.6 723.4 6.3 725.0 26.4C726.6 46.6 708.0 61.1 685.0 57.7Z"></path></svg></a>
 <div style="display: flex; justify-content: flex-end; gap: 36px">
-<button class="wide" type="button" onClick="{{toggleSearch}}" aria-expanded="{{searchOpen}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 500; letter-spacing: .04em; color: #0c0f0e; text-decoration: none">SEARCH</button>
-<button class="wide" type="button" onClick="{{toggleAccount}}" aria-expanded="{{accountOpen}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 500; letter-spacing: .04em; color: #0c0f0e; text-decoration: none">ACCOUNT</button>
-<button type="button" onClick="{{toggleCart}}" aria-expanded="{{cartOpen}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 500; letter-spacing: .04em; color: #0c0f0e; text-decoration: none">CART ({{cart}})</button>
+<button class="wide" type="button" onClick="{{toggleSearch}}" aria-expanded="{{searchOpen}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: inherit; text-decoration: none">SEARCH</button>
+<button class="wide" type="button" onClick="{{toggleAccount}}" aria-expanded="{{accountOpen}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: inherit; text-decoration: none">ACCOUNT</button>
+<button type="button" onClick="{{toggleCart}}" aria-expanded="{{cartOpen}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: inherit; text-decoration: none">CART ({{cart}})</button>
 </div>
 </div>
 <sc-if value="{{shopOpen}}" hint-placeholder-val="{{ false }}">
 <div id="shop-menu" style="position: absolute; left: 0; right: 0; top: 100%; background: #ffffff; border-top: 1px solid #d5e6de; border-bottom: 1px solid #d5e6de; box-shadow: 0 24px 40px -24px rgba(15, 61, 49, .3)">
 <div style="padding: 28px clamp(20px, 2.8vw, 40px) 32px">
-<div style="display: flex; flex-wrap: wrap; gap: 24px clamp(40px, 6vw, 96px)">
-<a class="zoom" href="eye-patches.html" style="display: flex; align-items: center; gap: 28px; width: fit-content; max-width: 100%; color: #0c0f0e; text-decoration: none">
-<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: clamp(24px, 3vw, 36px); font-weight: 600; letter-spacing: -.035em; line-height: 1.25">EYE PATCHES</span><span style="color: #4c5a55">아이패치 보러 가기</span></span>
+<div style="display: flex; flex-wrap: wrap; gap: 24px clamp(40px, 3vw, 48px)">
+<a class="zoom" href="eye-patches.html" style="display: flex; align-items: center; gap: 28px; width: fit-content; max-width: 100%; color: #999999; text-decoration: none">
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: clamp(19.2px, 2.4vw, 28.8px); font-weight: 600; letter-spacing: -.035em; line-height: 1.25">EYE PATCHES</span><span style="color: #999999">아이패치 보러 가기</span></span>
 <svg aria-hidden="true" width="28" height="16" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 8h26M19 1l7 7-7 7"></path></svg>
 </a>
-<a class="zoom" href="body-patches.html" style="display: flex; align-items: center; gap: 28px; width: fit-content; max-width: 100%; color: #0c0f0e; text-decoration: none">
-<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: clamp(24px, 3vw, 36px); font-weight: 600; letter-spacing: -.035em; line-height: 1.25">BODY PATCHES</span><span style="color: #4c5a55">바디패치 보러 가기</span></span>
+<a class="zoom" href="body-patches.html" style="display: flex; align-items: center; gap: 28px; width: fit-content; max-width: 100%; color: #999999; text-decoration: none">
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: clamp(19.2px, 2.4vw, 28.8px); font-weight: 600; letter-spacing: -.035em; line-height: 1.25">BODY PATCHES</span><span style="color: #999999">바디패치 보러 가기</span></span>
 <svg aria-hidden="true" width="28" height="16" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 8h26M19 1l7 7-7 7"></path></svg>
 </a>
-<a class="zoom" href="cooling-stick.html" style="display: flex; align-items: center; gap: 28px; width: fit-content; max-width: 100%; color: #0c0f0e; text-decoration: none">
-<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: clamp(24px, 3vw, 36px); font-weight: 600; letter-spacing: -.035em; line-height: 1.25">COOLING STICK</span><span style="color: #4c5a55">쿨링 스틱 보러 가기</span></span>
+<a class="zoom" href="cooling-stick.html" style="display: flex; align-items: center; gap: 28px; width: fit-content; max-width: 100%; color: #999999; text-decoration: none">
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: clamp(19.2px, 2.4vw, 28.8px); font-weight: 600; letter-spacing: -.035em; line-height: 1.25">COOLING STICK</span><span style="color: #999999">쿨링 스틱 보러 가기</span></span>
+<svg aria-hidden="true" width="28" height="16" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 8h26M19 1l7 7-7 7"></path></svg>
+</a>
+<a class="zoom" href="miyocook.html" style="display: flex; align-items: center; gap: 28px; width: fit-content; max-width: 100%; color: #999999; text-decoration: none">
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: clamp(19.2px, 2.4vw, 28.8px); font-weight: 600; letter-spacing: -.035em; line-height: 1.25">MIYOCOOK</span><span style="color: #999999">미요쿡 보러 가기</span></span>
 <svg aria-hidden="true" width="28" height="16" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 8h26M19 1l7 7-7 7"></path></svg>
 </a>
 </div>
-<div class="narrow" style="display: flex; gap: 28px; margin-top: 20px; padding-top: 8px; border-top: 1px solid #d5e6de"><button type="button" onClick="{{toggleSearch}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 500; letter-spacing: .04em; color: #0c0f0e; text-decoration: none">SEARCH</button><button type="button" onClick="{{toggleAccount}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 500; letter-spacing: .04em; color: #0c0f0e; text-decoration: none">ACCOUNT</button><a href="index.html#story" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 500; letter-spacing: .04em; color: #0c0f0e; text-decoration: none">ABOUT</a></div>
+<div class="narrow" style="display: flex; gap: 28px; margin-top: 20px; padding-top: 8px; border-top: 1px solid #d5e6de"><button type="button" onClick="{{toggleSearch}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: #999999; text-decoration: none">SEARCH</button><button type="button" onClick="{{toggleAccount}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: #999999; text-decoration: none">ACCOUNT</button><a href="index.html#story" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: #999999; text-decoration: none">ABOUT</a></div>
 </div>
 </div>
 </sc-if>
@@ -73,32 +83,33 @@ h1,h2,h3,p,li{word-break:keep-all;text-wrap:pretty}
 <div style="position: absolute; right: 0; top: 100%; background: #ffffff; border-top: 1px solid #d5e6de; box-shadow: 0 24px 40px -24px rgba(12, 15, 14, .3); left: 0">
 <div style="padding: 32px clamp(20px, 2.8vw, 40px) 40px; max-width: 720px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
 <label for="site-search" style="font-weight: 600">무엇을 찾으세요?</label>
-<input id="site-search" type="search" placeholder="제품 이름" value="{{query}}" onChange="{{typeQuery}}" style="width: 100%; box-sizing: border-box; height: 60px; padding: 0 20px; border: 1px solid #0c0f0e; border-radius: 0; font: inherit; font-size: 18px; color: #0c0f0e; background: #ffffff">
-<sc-if value="{{hit}}" hint-placeholder-val="{{ true }}"><a href="eye-patches.html" style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 0; color: #0c0f0e; text-decoration: none; border-bottom: 1px solid #d5e6de"><span style="font-family: Fredoka, 'IBM Plex Sans KR', sans-serif; font-size: 22px; font-weight: 600">EYE PATCHES</span><span style="color: #4c5a55">젤 아이패치</span></a></sc-if>
-<sc-if value="{{hitBody}}" hint-placeholder-val="{{ true }}"><a href="body-patches.html" style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 0; color: #0c0f0e; text-decoration: none; border-bottom: 1px solid #d5e6de"><span style="font-family: Fredoka, 'IBM Plex Sans KR', sans-serif; font-size: 22px; font-weight: 600">BODY PATCHES</span><span style="color: #4c5a55">바디패치</span></a></sc-if>
-<sc-if value="{{hitCool}}" hint-placeholder-val="{{ true }}"><a href="cooling-stick.html" style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 0; color: #0c0f0e; text-decoration: none; border-bottom: 1px solid #d5e6de"><span style="font-family: Fredoka, 'IBM Plex Sans KR', sans-serif; font-size: 22px; font-weight: 600">COOLING STICK</span><span style="color: #4c5a55">쿨링 스틱</span></a></sc-if>
-<sc-if value="{{miss}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #4c5a55">찾는 제품이 없어요. EYE PATCHES, BODY PATCHES, COOLING STICK으로 검색해 보세요.</p></sc-if>
+<input id="site-search" type="search" placeholder="제품 이름" value="{{query}}" onChange="{{typeQuery}}" style="width: 100%; box-sizing: border-box; height: 60px; padding: 0 20px; border: 1px solid #0c0f0e; border-radius: 0; font: inherit; font-size: 16px; color: #999999; background: #ffffff">
+<sc-if value="{{hit}}" hint-placeholder-val="{{ true }}"><a href="eye-patches.html" style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 0; color: #999999; text-decoration: none; border-bottom: 1px solid #d5e6de"><span style="font-family: Fredoka, 'IBM Plex Sans KR', sans-serif; font-size: 17.6px; font-weight: 600">EYE PATCHES</span><span style="color: #999999">젤 아이패치</span></a></sc-if>
+<sc-if value="{{hitBody}}" hint-placeholder-val="{{ true }}"><a href="body-patches.html" style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 0; color: #999999; text-decoration: none; border-bottom: 1px solid #d5e6de"><span style="font-family: Fredoka, 'IBM Plex Sans KR', sans-serif; font-size: 17.6px; font-weight: 600">BODY PATCHES</span><span style="color: #999999">바디패치</span></a></sc-if>
+<sc-if value="{{hitCool}}" hint-placeholder-val="{{ true }}"><a href="cooling-stick.html" style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 0; color: #999999; text-decoration: none; border-bottom: 1px solid #d5e6de"><span style="font-family: Fredoka, 'IBM Plex Sans KR', sans-serif; font-size: 17.6px; font-weight: 600">COOLING STICK</span><span style="color: #999999">쿨링 스틱</span></a></sc-if>
+<sc-if value="{{hitMiyo}}" hint-placeholder-val="{{ true }}"><a href="miyocook.html" style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 0; color: #999999; text-decoration: none; border-bottom: 1px solid #d5e6de"><span style="font-family: Fredoka, 'IBM Plex Sans KR', sans-serif; font-size: 17.6px; font-weight: 600">MIYOCOOK</span><span style="color: #999999">미요쿡 한 포 미역국</span></a></sc-if>
+<sc-if value="{{miss}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #999999">찾는 제품이 없어요. EYE PATCHES, BODY PATCHES, COOLING STICK, MIYOCOOK으로 검색해 보세요.</p></sc-if>
 </div>
 </div>
 </sc-if>
 <sc-if value="{{accountOpen}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; right: 0; top: 100%; background: #ffffff; border-top: 1px solid #d5e6de; box-shadow: 0 24px 40px -24px rgba(12, 15, 14, .3); width: min(100%, 420px); border-radius: 0">
 <div style="padding: 32px clamp(20px, 2.8vw, 40px) 36px; display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.03em; line-height: 1.35">반가워요</p>
-<p style="margin: 0 0 12px; color: #4c5a55">로그인하면 주문 내역과 배송 상태를 볼 수 있어요.</p>
+<p style="margin: 0; font-size: 19.2px; font-weight: 600; letter-spacing: -.03em; line-height: 1.35">반가워요</p>
+<p style="margin: 0 0 12px; color: #999999">로그인하면 주문 내역과 배송 상태를 볼 수 있어요.</p>
 <button type="button" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 0; background: #0c0f0e; color: #ffffff; font-weight: 500; text-decoration: none; border: 0">로그인</button>
-<button type="button" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 0; background: #0c0f0e; color: #ffffff; font-weight: 500; text-decoration: none; border: 0; background: #ffffff; color: #0c0f0e; border: 1px solid #0c0f0e">회원가입</button>
-<a href="#" style="align-self: center; padding: 10px; color: #0c0f0e">비회원 주문 조회</a>
+<button type="button" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 0; background: #0c0f0e; color: #ffffff; font-weight: 500; text-decoration: none; border: 0; background: #ffffff; color: #999999; border: 1px solid #0c0f0e">회원가입</button>
+<a href="#" style="align-self: center; padding: 10px; color: #999999">비회원 주문 조회</a>
 </div>
 </div>
 </sc-if>
 <sc-if value="{{cartOpen}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; right: 0; top: 100%; background: #ffffff; border-top: 1px solid #d5e6de; box-shadow: 0 24px 40px -24px rgba(12, 15, 14, .3); width: min(100%, 480px); border-radius: 0">
 <div style="padding: 32px clamp(20px, 2.8vw, 40px) 36px; display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.03em; line-height: 1.35">장바구니</p>
-<sc-if value="{{cartEmpty}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; color: #4c5a55">아직 담은 제품이 없어요.</p><a href="cooling-stick.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 0; background: #0c0f0e; color: #ffffff; font-weight: 500; text-decoration: none; border: 0">COOLING STICK 보러 가기</a></sc-if>
-<sc-for list="{{lines}}" as="l" hint-placeholder-count="0"><div style="display: flex; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid #d5e6de"><span aria-hidden="true" style="flex: none; width: 76px; height: 76px; border-radius: 0; background: #dfeee7"></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-family: Fredoka, 'IBM Plex Sans KR', sans-serif; font-size: 19px; font-weight: 600">COOLING STICK</span><span style="color: #4c5a55">[가격]</span></span><span style="display: flex; align-items: center; border: 1px solid #0c0f0e; border-radius: 0"><button type="button" aria-label="COOLING STICK 하나 빼기" onClick="{{l.minus}}" style="width: 44px; height: 44px; border: 0; background: none; font-size: 18px">−</button><span style="min-width: 20px; text-align: center; font-weight: 600">{{l.n}}</span><button type="button" aria-label="COOLING STICK 하나 더하기" onClick="{{l.plus}}" style="width: 44px; height: 44px; border: 0; background: none; font-size: 18px">+</button></span></div></sc-for>
-<sc-if value="{{cartHas}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 600"><span>합계</span><span>[합계 금액]</span></div><button type="button" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 0; background: #0c0f0e; color: #ffffff; font-weight: 500; text-decoration: none; border: 0; min-height: 60px">주문하기</button></sc-if>
+<p style="margin: 0; font-size: 19.2px; font-weight: 600; letter-spacing: -.03em; line-height: 1.35">장바구니</p>
+<sc-if value="{{cartEmpty}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; color: #999999">아직 담은 제품이 없어요.</p><a href="cooling-stick.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 0; background: #0c0f0e; color: #ffffff; font-weight: 500; text-decoration: none; border: 0">COOLING STICK 보러 가기</a></sc-if>
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="0"><div style="display: flex; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid #d5e6de"><span aria-hidden="true" style="flex: none; width: 76px; height: 76px; border-radius: 0; background: #dfeee7"></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-family: Fredoka, 'IBM Plex Sans KR', sans-serif; font-size: 15.2px; font-weight: 600">COOLING STICK</span><span style="color: #999999">[가격]</span></span><span style="display: flex; align-items: center; border: 1px solid #0c0f0e; border-radius: 0"><button type="button" aria-label="COOLING STICK 하나 빼기" onClick="{{l.minus}}" style="width: 44px; height: 44px; border: 0; background: none; font-size: 14.4px">−</button><span style="min-width: 20px; text-align: center; font-weight: 600">{{l.n}}</span><button type="button" aria-label="COOLING STICK 하나 더하기" onClick="{{l.plus}}" style="width: 44px; height: 44px; border: 0; background: none; font-size: 14.4px">+</button></span></div></sc-for>
+<sc-if value="{{cartHas}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; font-size: 14.4px; font-weight: 600"><span>합계</span><span>[합계 금액]</span></div><button type="button" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 0; background: #0c0f0e; color: #ffffff; font-weight: 500; text-decoration: none; border: 0; min-height: 60px">주문하기</button></sc-if>
 </div>
 </div>
 </sc-if>
@@ -107,7 +118,7 @@ h1,h2,h3,p,li{word-break:keep-all;text-wrap:pretty}
 <section style="padding: 20px clamp(20px, 2.8vw, 40px) 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
 <div style="position: relative; min-height: clamp(420px, 46vw, 700px); border-radius: 0; overflow: hidden; background: #dfeee7">
 <div class="rail" ref="{{gRef}}" onScroll="{{gScroll}}" style="position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory">
-<div style="flex: 0 0 100%; position: relative; scroll-snap-align: start"><img src="images-2/086.webp" alt="회색 천 위에 교차해 놓인 mymint 쿨링 스틱 두 개" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 41%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div><div style="flex: 0 0 100%; position: relative; scroll-snap-align: start"><img src="images-2/087.webp" alt="은색 트레이 위에 놓인 mymint 쿨링 스틱 두 개와 수면 안대, 알람시계, 이어폰, 헤어핀" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #d3e8df; display: block; object-fit: cover; object-position: 50% 20%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div><div style="flex: 0 0 100%; position: relative; scroll-snap-align: start"><img src="images-2/088.webp" alt="청바지 주머니에 꽂힌 mymint 쿨링 스틱 두 개와 빨간 안경" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 47%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div><div style="flex: 0 0 100%; position: relative; scroll-snap-align: start"><img src="images-2/089.webp" alt="하늘색 배경 앞에서 mymint 쿨링 스틱을 들고 있는 손" style="object-position: 50% 15%; position: absolute; inset: 0; width: 100%; height: 100%; background: #d3e8df; display: block; object-fit: cover; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div style="flex: 0 0 100%; position: relative; scroll-snap-align: start"><img src="images-2/2cc5995b6e.webp" alt="회색 천 위에 교차해 놓인 mymint 쿨링 스틱 두 개" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 41%; box-sizing: border-box; color: #999999; font-size: 12px"></div><div style="flex: 0 0 100%; position: relative; scroll-snap-align: start"><img src="images-2/34af157b54.webp" alt="은색 트레이 위에 놓인 mymint 쿨링 스틱 두 개와 수면 안대, 알람시계, 이어폰, 헤어핀" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #d3e8df; display: block; object-fit: cover; object-position: 50% 20%; box-sizing: border-box; color: #999999; font-size: 12px"></div><div style="flex: 0 0 100%; position: relative; scroll-snap-align: start"><img src="images-2/2208f4970c.webp" alt="청바지 주머니에 꽂힌 mymint 쿨링 스틱 두 개와 빨간 안경" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 47%; box-sizing: border-box; color: #999999; font-size: 12px"></div><div style="flex: 0 0 100%; position: relative; scroll-snap-align: start"><img src="images-2/3e8160a4ce.webp" alt="하늘색 배경 앞에서 mymint 쿨링 스틱을 들고 있는 손" style="object-position: 50% 15%; position: absolute; inset: 0; width: 100%; height: 100%; background: #d3e8df; display: block; object-fit: cover; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 </div>
 <div style="position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; justify-content: flex-end; align-items: center"><div style="display: flex; gap: 6px">
 <button type="button" aria-label="제품 사진 이전" onClick="{{gPrev}}" style="width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid #0c0f0e; border-radius: 0; background: #ffffff; padding: 0"><svg aria-hidden="true" width="14" height="11" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 7H2M8 1L2 7l6 6"></path></svg></button>
@@ -117,20 +128,20 @@ h1,h2,h3,p,li{word-break:keep-all;text-wrap:pretty}
 </div>
 <div style="background: #f0f6f3; border-radius: 0; padding: clamp(24px, 3vw, 44px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h1 style="margin: 0; font-family: Arial, sans-serif; font-size: clamp(42px, 4.8vw, 70px); font-weight: 600; letter-spacing: -.02em; line-height: 1.08">DEPUFF STICK</h1>
+<h1 style="margin: 0; font-family: Arial, sans-serif; font-size: clamp(33.6px, 3.84vw, 56px); font-weight: 600; letter-spacing: -.02em; line-height: 1.08">DEPUFF STICK</h1>
 <p style="margin: 0; font-weight: 600">페이셜 쿨링 스틱</p>
-<p style="margin: 6px 0 0; font-size: 20px; font-weight: 500; line-height: 1.5">시원하게 시작하는 매일의 피부 컨디셔닝.</p>
-<p style="margin: 0; font-size: 17px; color: #4c5a55">아침 붓기와 열감을 한 번에 다잡아 주는 스테인리스 쿨링 스틱.<br>하루 3분, 차가운 터치 하나로 매끈하고 맑은 컨디션을 완성하세요.</p>
+<p style="margin: 6px 0 0; font-size: 16px; font-weight: 500; line-height: 1.5">시원하게 시작하는 매일의 피부 컨디셔닝.</p>
+<p style="margin: 0; font-size: 13.6px; color: #999999">아침 붓기와 열감을 한 번에 다잡아 주는 스테인리스 쿨링 스틱.<br>하루 3분, 차가운 터치 하나로 매끈하고 맑은 컨디션을 완성하세요.</p>
 
 </div>
 <div style="display: flex; flex-direction: column; gap: 20px; border-top: 1px solid #b9d6ca; padding-top: 24px">
 <div style="display: flex; flex-wrap: wrap; gap: 20px 48px">
 <div><p style="margin: 0 0 10px">수량</p>
-<div style="display: flex; align-items: center; border: 1px solid #0c0f0e; border-radius: 0; background: #ffffff"><button type="button" aria-label="수량 줄이기" onClick="{{minus}}" style="width: 48px; height: 48px; border: 0; background: none; font-size: 20px; line-height: 1">−</button><span aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 600">{{qty}}</span><button type="button" aria-label="수량 늘리기" onClick="{{plus}}" style="width: 48px; height: 48px; border: 0; background: none; font-size: 20px; line-height: 1">+</button></div></div>
+<div style="display: flex; align-items: center; border: 1px solid #0c0f0e; border-radius: 0; background: #ffffff"><button type="button" aria-label="수량 줄이기" onClick="{{minus}}" style="width: 48px; height: 48px; border: 0; background: none; font-size: 16px; line-height: 1">−</button><span aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 600">{{qty}}</span><button type="button" aria-label="수량 늘리기" onClick="{{plus}}" style="width: 48px; height: 48px; border: 0; background: none; font-size: 16px; line-height: 1">+</button></div></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<button type="button" onClick="{{buy}}" style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 52px; padding: 0 28px; border: 1px solid #0c0f0e; border-radius: 0; background: #0c0f0e; color: #ffffff; font-weight: 500; font-size: 17px"><span>Buy Now</span></button>
-<button type="button" onClick="{{add}}" style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 52px; padding: 0 28px; border: 1px solid #0c0f0e; border-radius: 0; background: #f0f6f3; color: #0c0f0e; font-weight: 500; font-size: 17px"><sc-if value="{{notAdded}}" hint-placeholder-val="{{ true }}"><span>Add to Cart</span></sc-if><sc-if value="{{added}}" hint-placeholder-val="{{ false }}"><span>장바구니에 담았어요</span></sc-if></button>
+<button type="button" onClick="{{buy}}" style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 52px; padding: 0 28px; border: 1px solid #0c0f0e; border-radius: 0; background: #0c0f0e; color: #ffffff; font-weight: 500; font-size: 13.6px"><span>Buy Now</span></button>
+<button type="button" onClick="{{add}}" style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 52px; padding: 0 28px; border: 1px solid #0c0f0e; border-radius: 0; background: #f0f6f3; color: #999999; font-weight: 500; font-size: 13.6px"><sc-if value="{{notAdded}}" hint-placeholder-val="{{ true }}"><span>Add to Cart</span></sc-if><sc-if value="{{added}}" hint-placeholder-val="{{ false }}"><span>장바구니에 담았어요</span></sc-if></button>
 </div>
 
 </div>
@@ -138,12 +149,12 @@ h1,h2,h3,p,li{word-break:keep-all;text-wrap:pretty}
 </section>
 <section id="review" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px">
 <div style="background: #f0f6f3; border-radius: 0; padding: clamp(28px, 3.6vw, 52px); overflow: hidden">
-<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 32px"><h2 style="margin: 0; font-size: clamp(28px, 3vw, 42px); font-weight: 600; letter-spacing: -.035em; line-height: 1.25">GET READY WITH MYMINT</h2></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 32px"><h2 style="margin: 0; font-size: clamp(22.4px, 2.4vw, 33.6px); font-weight: 600; letter-spacing: -.035em; line-height: 1.25; color: #999999">GET READY WITH MYMINT</h2></div>
 <div class="rail" ref="{{vRef}}" onScroll="{{vMove}}" style="display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x proximity">
-<div style="flex: 0 0 max(240px, 29.5%); scroll-snap-align: start; position: relative"><img src="images-2/090.webp" alt="퍼 후드를 쓰고 누워 쿨링 스틱 두 개를 눈 위에 올린 모습" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 0; background: #d3e8df; display: block; object-fit: cover; object-position: 50% 48%;"></div>
-<div style="flex: 0 0 max(240px, 29.5%); scroll-snap-align: start; position: relative"><img src="images-2/091.webp" alt="눈밭에 나란히 꽂힌 mymint 쿨링 스틱 두 개" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 0; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 44%;"></div>
-<div style="flex: 0 0 max(240px, 29.5%); scroll-snap-align: start; position: relative"><img src="images-2/092.webp" alt="mymint 쿨링 스틱을 볼에 대고 셀피를 찍는 모델" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 0; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 20%;"></div>
-<div style="flex: 0 0 max(240px, 29.5%); scroll-snap-align: start; position: relative"><img src="images-1/011.webp" alt="얼음 사이에 놓인 mymint 쿨링 스틱과 Good morning 문구" style="object-position: 50% 47%; width: 100%; aspect-ratio: 1 / 1; border-radius: 0; background: #d3e8df; display: block; object-fit: cover;"></div>
+<div style="flex: 0 0 max(240px, 29.5%); scroll-snap-align: start; position: relative"><img src="images-2/4a44ae9055.webp" alt="퍼 후드를 쓰고 누워 쿨링 스틱 두 개를 눈 위에 올린 모습" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 0; background: #d3e8df; display: block; object-fit: cover; object-position: 50% 48%;"></div>
+<div style="flex: 0 0 max(240px, 29.5%); scroll-snap-align: start; position: relative"><img src="images-2/09abcd920d.webp" alt="눈밭에 나란히 꽂힌 mymint 쿨링 스틱 두 개" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 0; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 44%;"></div>
+<div style="flex: 0 0 max(240px, 29.5%); scroll-snap-align: start; position: relative"><img src="images-2/6010b49d66.webp" alt="mymint 쿨링 스틱을 볼에 대고 셀피를 찍는 모델" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 0; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 20%;"></div>
+<div style="flex: 0 0 max(240px, 29.5%); scroll-snap-align: start; position: relative"><img src="images-1/1c2017f2d0.webp" alt="얼음 사이에 놓인 mymint 쿨링 스틱과 Good morning 문구" style="object-position: 50% 47%; width: 100%; aspect-ratio: 1 / 1; border-radius: 0; background: #d3e8df; display: block; object-fit: cover;"></div>
 </div>
 <div style="display: flex; align-items: center; gap: 32px; margin-top: 28px"><div aria-hidden="true" style="flex: 1; height: 3px; border-radius: 0; background: #cfdfd8; overflow: hidden"><div style="height: 100%; width: {{vBar}}; min-width: 25%; border-radius: 0; background: #0c0f0e"></div></div><div style="display: flex; gap: 8px">
 <button type="button" aria-label="사용 사진 이전" onClick="{{vPrev}}" style="width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid #0c0f0e; border-radius: 0; background: none; padding: 0"><svg aria-hidden="true" width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 7H2M8 1L2 7l6 6"></path></svg></button>
@@ -154,32 +165,32 @@ h1,h2,h3,p,li{word-break:keep-all;text-wrap:pretty}
 <section id="cool-intro" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
 <div class="bx" style="background: #f0f6f3; padding: clamp(28px, 3.2vw, 46px); display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: max(630px, 43.75vw); box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">COOL DOWN,<br>GLOW UP.</h2>
-<p style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.5">시원하게 시작하는 <br>매일의 피부 컨디셔닝.</p>
-<p style="margin: 0; font-size: 17px; font-weight: 600">MYMINT COOLING STICK</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">COOL DOWN,<br>GLOW UP.</h2>
+<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">시원하게 시작하는 <br>매일의 피부 컨디셔닝.</p>
+<p style="margin: 0; font-size: 13.6px; font-weight: 600">MYMINT COOLING STICK</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.5">열감을 덜어내면 피부가 본래의 결을 찾습니다.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4c5a55; text-wrap: balance">차가운 스테인리스 하트 헤드가 얼굴의 굴곡을 따라 매끄럽게 미끄러지며, 밤새 들뜬 컨디션과 무거워진 페이스 라인을 산뜻하게 깨워 줍니다.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4c5a55; text-wrap: balance">메이크업 전 짧은 쿨링으로 맑은 바탕을 만들고, 하루의 끝에는 지친 피부를 조용히 식혀 주는 가장 단순하고 확실한 루틴.</p>
-<p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.5">복잡한 단계 없이, 온도로 완성하는 데일리 글로우</p>
+<p style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.5">열감을 덜어내면 피부가 본래의 결을 찾습니다.</p>
+<p style="margin: 0; font-size: 12.8px; line-height: 1.6; color: #999999; text-wrap: balance">차가운 스테인리스 하트 헤드가 얼굴의 굴곡을 따라 매끄럽게 미끄러지며, 밤새 들뜬 컨디션과 무거워진 페이스 라인을 산뜻하게 깨워 줍니다.</p>
+<p style="margin: 0; font-size: 12.8px; line-height: 1.6; color: #999999; text-wrap: balance">메이크업 전 짧은 쿨링으로 맑은 바탕을 만들고, 하루의 끝에는 지친 피부를 조용히 식혀 주는 가장 단순하고 확실한 루틴.</p>
+<p style="margin: 0; font-size: 13.6px; font-weight: 600; line-height: 1.5">복잡한 단계 없이, 온도로 완성하는 데일리 글로우</p>
 </div>
 </div>
-<div style="position: relative; min-height: 380px; overflow: hidden"><img src="images-2/093.webp" alt="얼음이 담긴 그릇에서 mymint 쿨링 스틱을 꺼내는 손" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 38%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div style="position: relative; min-height: 380px; overflow: hidden"><img src="images-2/9889794f3d.webp" alt="얼음이 담긴 그릇에서 mymint 쿨링 스틱을 꺼내는 손" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 38%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 </section>
 <section id="cool-concern" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px">
 <div class="bx" style="overflow: hidden; background: #a9e5cf; min-height: max(630px, 43.75vw); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr))">
-<div style="position: relative; min-height: 360px"><img src="images-2/094.webp" alt="누워서 mymint 쿨링 스틱으로 턱선을 마사지하는 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 58%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div style="position: relative; min-height: 360px"><img src="images-2/7767176d8d.webp" alt="누워서 mymint 쿨링 스틱으로 턱선을 마사지하는 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 58%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 <div style="padding: clamp(28px, 3.2vw, 46px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 26px">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">얼굴은 자주 붓고, <br>피부에 느껴지는 <br>열감이 고민인가요?</h2>
-<p style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.5">이제 마이민트 쿨링 스틱으로 <br>시원하게 관리해 보세요.</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">얼굴은 자주 붓고, <br>피부에 느껴지는 <br>열감이 고민인가요?</h2>
+<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">이제 마이민트 쿨링 스틱으로 <br>시원하게 관리해 보세요.</p>
 </div>
 <ul style="align-self: stretch; margin: 0; padding: 0; list-style: none">
-<li style="padding: 12px 0; border-top: 1px solid #6fbf9f; font-size: 17px">아침마다 부어 보이는 얼굴</li>
-<li style="padding: 12px 0; border-top: 1px solid #6fbf9f; font-size: 17px">쉽게 달아오르는 피부</li>
-<li style="padding: 12px 0; border-top: 1px solid #6fbf9f; font-size: 17px">눈에 띄는 모공과 피부 탄력 고민</li>
-<li style="padding: 12px 0; border-top: 1px solid #6fbf9f; font-size: 17px">들뜨고 밀착되지 않는 베이스 메이크업</li>
+<li style="padding: 12px 0; border-top: 1px solid #6fbf9f; font-size: 13.6px">아침마다 부어 보이는 얼굴</li>
+<li style="padding: 12px 0; border-top: 1px solid #6fbf9f; font-size: 13.6px">쉽게 달아오르는 피부</li>
+<li style="padding: 12px 0; border-top: 1px solid #6fbf9f; font-size: 13.6px">눈에 띄는 모공과 피부 탄력 고민</li>
+<li style="padding: 12px 0; border-top: 1px solid #6fbf9f; font-size: 13.6px">들뜨고 밀착되지 않는 베이스 메이크업</li>
 </ul>
 </div>
 </div>
@@ -188,60 +199,60 @@ h1,h2,h3,p,li{word-break:keep-all;text-wrap:pretty}
 <div class="bx" style="overflow: hidden; background: #f0f6f3; min-height: max(630px, 43.75vw); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr))">
 <div style="padding: clamp(28px, 3.2vw, 46px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 26px">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">YOUR DAILY<br>COOLING ESSENTIAL</h2>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">YOUR DAILY<br>COOLING ESSENTIAL</h2>
 </div>
-<div class="kw" style="margin: auto 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; font-size: clamp(24px, 2.7vw, 39px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">
-<p>DE-PUFF CARE <span style="font-size: 17px; font-weight: 500; letter-spacing: 0; white-space: nowrap">얼굴 붓기 케어</span></p>
-<p>SKIN COOLING <span style="font-size: 17px; font-weight: 500; letter-spacing: 0; white-space: nowrap">피부 열감 케어</span></p>
-<p>PORE CARE <span style="font-size: 17px; font-weight: 500; letter-spacing: 0; white-space: nowrap">모공 케어</span></p>
-<p>FIRMING CARE <span style="font-size: 17px; font-weight: 500; letter-spacing: 0; white-space: nowrap">피부 탄력 케어</span></p>
-<p>MAKEUP PREP <span style="font-size: 17px; font-weight: 500; letter-spacing: 0; white-space: nowrap">메이크업 밀착 케어</span></p>
+<div class="kw" style="margin: auto 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; font-size: clamp(19.2px, 2.16vw, 31.2px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">
+<p>DE-PUFF CARE <span style="font-size: 13.6px; font-weight: 500; letter-spacing: 0; white-space: nowrap">얼굴 붓기 케어</span></p>
+<p>SKIN COOLING <span style="font-size: 13.6px; font-weight: 500; letter-spacing: 0; white-space: nowrap">피부 열감 케어</span></p>
+<p>PORE CARE <span style="font-size: 13.6px; font-weight: 500; letter-spacing: 0; white-space: nowrap">모공 케어</span></p>
+<p>FIRMING CARE <span style="font-size: 13.6px; font-weight: 500; letter-spacing: 0; white-space: nowrap">피부 탄력 케어</span></p>
+<p>MAKEUP PREP <span style="font-size: 13.6px; font-weight: 500; letter-spacing: 0; white-space: nowrap">메이크업 밀착 케어</span></p>
 </div>
 </div>
-<div style="position: relative; min-height: 360px"><img src="images-2/095.webp" alt="흰 트레이 위에 놓인 mymint 쿨링 스틱 두 개와 티슈 케이스" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 100%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div style="position: relative; min-height: 360px"><img src="images-2/a927ac162c.webp" alt="흰 트레이 위에 놓인 mymint 쿨링 스틱 두 개와 티슈 케이스" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 100%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 </div>
 </section>
 <section id="cryo" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
-<div style="position: relative; min-height: 380px; overflow: hidden"><img src="images-2/096.webp" alt="턱 밴드를 하고 mymint 쿨링 스틱으로 이마를 마사지하는 모델의 옆모습" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 28%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div style="position: relative; min-height: 380px; overflow: hidden"><img src="images-2/3b74cb744d.webp" alt="턱 밴드를 하고 mymint 쿨링 스틱으로 이마를 마사지하는 모델의 옆모습" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 28%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 <div class="bx" style="background: #f0f6f3; padding: clamp(28px, 3.2vw, 46px); display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: max(630px, 43.75vw); box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">CRYO CARE</h2>
-<p style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.5">차가운 온도를 활용한 페이셜 쿨링 케어.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4c5a55">피부에 전달되는 시원한 냉감과 부드러운 마사지가 만나 <br>완성하는 새로운 데일리 스킨케어 루틴.</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">CRYO CARE</h2>
+<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">차가운 온도를 활용한 페이셜 쿨링 케어.</p>
+<p style="margin: 0; font-size: 12.8px; line-height: 1.6; color: #999999">피부에 전달되는 시원한 냉감과 부드러운 마사지가 만나 <br>완성하는 새로운 데일리 스킨케어 루틴.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.5">피부 컨디션은 온도에서 시작됩니다.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4c5a55">mymint는 스킨케어 직전, 차갑게 정돈된 표면을 통해 <br>열감으로 들뜬 피부 흐름을 빠르게 가라앉힙니다.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4c5a55">별도의 전원이나 복잡한 과정 없이, 냉감과 유선형 곡선이 만나 <br>손끝만으로는 닿기 힘든 깊고 균일한 압을 전달합니다.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4c5a55">아침에는 붓기를 덜어내는 시작점으로, <br>밤에는 지친 피부를 식히는 마무리로.</p>
-<p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.5">온도를 다루는 것만으로 달라지는 피부의 밀도.</p>
+<p style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.5">피부 컨디션은 온도에서 시작됩니다.</p>
+<p style="margin: 0; font-size: 12.8px; line-height: 1.6; color: #999999">mymint는 스킨케어 직전, 차갑게 정돈된 표면을 통해 <br>열감으로 들뜬 피부 흐름을 빠르게 가라앉힙니다.</p>
+<p style="margin: 0; font-size: 12.8px; line-height: 1.6; color: #999999">별도의 전원이나 복잡한 과정 없이, 냉감과 유선형 곡선이 만나 <br>손끝만으로는 닿기 힘든 깊고 균일한 압을 전달합니다.</p>
+<p style="margin: 0; font-size: 12.8px; line-height: 1.6; color: #999999">아침에는 붓기를 덜어내는 시작점으로, <br>밤에는 지친 피부를 식히는 마무리로.</p>
+<p style="margin: 0; font-size: 13.6px; font-weight: 600; line-height: 1.5">온도를 다루는 것만으로 달라지는 피부의 밀도.</p>
 </div>
 </div>
 </section>
 <section id="de-puff" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
 <div class="bx" style="background: #f0f6f3; padding: clamp(28px, 3.2vw, 46px); display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: max(630px, 43.75vw); box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">DE-PUFF<br>YOUR FACE</h2>
-<p style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.5">아침마다 무겁고 부어 보이는 얼굴을 위한 <br>쿨링 마사지.</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">DE-PUFF<br>YOUR FACE</h2>
+<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">아침마다 무겁고 부어 보이는 얼굴을 위한 <br>쿨링 마사지.</p>
 </div>
-<p style="margin: 0; font-size: 17px; color: #4c5a55">턱선부터 볼, 눈가까지 섬세하게 관리하는 페이셜 케어.</p>
+<p style="margin: 0; font-size: 13.6px; color: #999999">턱선부터 볼, 눈가까지 섬세하게 관리하는 페이셜 케어.</p>
 </div>
-<div style="position: relative; overflow: hidden; min-height: 380px"><img src="images-2/097.webp" alt="가운을 입고 누워 초록색 쿨링 스틱 두 개를 눈가에 올린 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 9%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div style="position: relative; overflow: hidden; min-height: 380px"><img src="images-2/1806389738.webp" alt="가운을 입고 누워 초록색 쿨링 스틱 두 개를 눈가에 올린 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 9%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 </section>
 <section id="instant-cooling" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px">
 <div class="bx" style="overflow: hidden; background: #a9e5cf; min-height: max(630px, 43.75vw); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr))">
-<div style="position: relative; min-height: 360px"><img src="images-2/098.webp" alt="흰 퍼 후드를 쓰고 아이패치를 붙인 채 mymint 쿨링 스틱을 볼에 대고 웃는 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 48%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div style="position: relative; min-height: 360px"><img src="images-2/21110d0dd2.webp" alt="흰 퍼 후드를 쓰고 아이패치를 붙인 채 mymint 쿨링 스틱을 볼에 대고 웃는 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 48%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 <div style="padding: clamp(28px, 3.2vw, 46px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 26px">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">INSTANT COOLING</h2>
-<p style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.5">피부에 닿는 순간 느껴지는 시원한 쿨링감.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #0c0f0e">외부 환경과 일상 속에서 달아오른 피부를 <br>상쾌하게 관리해 주세요.</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">INSTANT COOLING</h2>
+<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">피부에 닿는 순간 느껴지는 시원한 쿨링감.</p>
+<p style="margin: 0; font-size: 12.8px; line-height: 1.6; color: #999999">외부 환경과 일상 속에서 달아오른 피부를 <br>상쾌하게 관리해 주세요.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.5">기다릴 필요 없이, <span style="white-space: nowrap">첫 터치부터</span> 달라지는 피부 온도.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #0c0f0e; text-wrap: balance">햇살과 바람, 오랜 실내 공기와 잦은 메이크업으로 예민해진 얼굴에 차갑게 정돈된 하트 헤드를 가볍게 올려 주세요.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #0c0f0e; text-wrap: balance">열감이 가라앉는 그 짧은 틈 사이로 들떴던 피부는 차분해지고, 답답했던 컨디션에는 맑은 숨이 트입니다.</p>
-<p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.5">가장 빠른 진정은, 가장 단순한 냉감에서 시작됩니다.</p>
+<p style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.5">기다릴 필요 없이, <span style="white-space: nowrap">첫 터치부터</span> 달라지는 피부 온도.</p>
+<p style="margin: 0; font-size: 12.8px; line-height: 1.6; color: #999999; text-wrap: balance">햇살과 바람, 오랜 실내 공기와 잦은 메이크업으로 예민해진 얼굴에 차갑게 정돈된 하트 헤드를 가볍게 올려 주세요.</p>
+<p style="margin: 0; font-size: 12.8px; line-height: 1.6; color: #999999; text-wrap: balance">열감이 가라앉는 그 짧은 틈 사이로 들떴던 피부는 차분해지고, 답답했던 컨디션에는 맑은 숨이 트입니다.</p>
+<p style="margin: 0; font-size: 13.6px; font-weight: 600; line-height: 1.5">가장 빠른 진정은, 가장 단순한 냉감에서 시작됩니다.</p>
 </div>
 </div>
 </div>
@@ -251,59 +262,59 @@ h1,h2,h3,p,li{word-break:keep-all;text-wrap:pretty}
 <div style="padding: clamp(28px, 3.2vw, 46px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 26px">
 <div style="display: flex; flex-direction: column; gap: 14px">
 
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">COOLING<br>PERFORMANCE</h2>
-<p style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.5">눈으로 확인하는 피부 온도 변화.</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">COOLING<br>PERFORMANCE</h2>
+<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">눈으로 확인하는 피부 온도 변화.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 6px">
-<p style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.5">빠르고 오래가는 쿨링 케어</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4c5a55">닿는 순간 열감을 낮춰, <br>들뜬 아침 컨디션을 산뜻하게 정돈합니다.</p>
+<p style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.5">빠르고 오래가는 쿨링 케어</p>
+<p style="margin: 0; font-size: 12.8px; line-height: 1.6; color: #999999">닿는 순간 열감을 낮춰, <br>들뜬 아침 컨디션을 산뜻하게 정돈합니다.</p>
 </div>
 <ul style="margin: 0; padding: 0; list-style: none">
-<li style="padding: 11px 0; border-top: 1px solid #b9d6ca; font-size: 16px; line-height: 1.55"><strong style="font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; margin-right: 6px">-4.7°C</strong> 쿨링 케어로 빠르게 진정</li>
-<li style="padding: 11px 0; border-top: 1px solid #b9d6ca; font-size: 16px; line-height: 1.55">닿자마자 느껴지는 지속 쿨링 — <span style="white-space: nowrap">롤링 후에도</span> 오래 유지되는 상쾌함</li>
-<li style="padding: 11px 0; border-top: 1px solid #b9d6ca; font-size: 16px; line-height: 1.55">얼굴·눈가·턱선 열감과 아침 붓기 케어를 한 번에</li>
+<li style="padding: 11px 0; border-top: 1px solid #b9d6ca; font-size: 12.8px; line-height: 1.55"><strong style="font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; margin-right: 6px">-4.7°C</strong> 쿨링 케어로 빠르게 진정</li>
+<li style="padding: 11px 0; border-top: 1px solid #b9d6ca; font-size: 12.8px; line-height: 1.55">닿자마자 느껴지는 지속 쿨링 — <span style="white-space: nowrap">롤링 후에도</span> 오래 유지되는 상쾌함</li>
+<li style="padding: 11px 0; border-top: 1px solid #b9d6ca; font-size: 12.8px; line-height: 1.55">얼굴·눈가·턱선 열감과 아침 붓기 케어를 한 번에</li>
 </ul>
 
 </div>
 </div>
 <div style="display: grid; grid-template-rows: 1fr 1fr; gap: 8px; background: #ffffff">
-<div style="position: relative; min-height: 240px; overflow: hidden"><img src="images-2/099.webp" alt="사용 전 피부 온도를 표현한 얼굴 열화상 연출 이미지. 입과 코 주변이 붉은색" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; box-sizing: border-box; color: #4c5a55; font-size: 15px"><p style="position: absolute; left: 20px; top: 20px; margin: 0; padding: 5px 12px; background: #ffffff; color: #0c0f0e; font-size: 14px; font-weight: 600; letter-spacing: .04em">BEFORE</p></div>
-<div style="position: relative; min-height: 240px; overflow: hidden"><img src="images-2/100.webp" alt="사용 후 피부 온도를 표현한 얼굴 열화상 연출 이미지. 한쪽 볼이 초록색" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #d3e8df; display: block; object-fit: cover; box-sizing: border-box; color: #4c5a55; font-size: 15px"><p style="position: absolute; left: 20px; top: 20px; margin: 0; padding: 5px 12px; background: #ffffff; color: #0c0f0e; font-size: 14px; font-weight: 600; letter-spacing: .04em">AFTER</p></div>
+<div style="position: relative; min-height: 240px; overflow: hidden"><img src="images-2/a585630872.webp" alt="사용 전 피부 온도를 표현한 얼굴 열화상 연출 이미지. 입과 코 주변이 붉은색" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; box-sizing: border-box; color: #999999; font-size: 12px"><p style="position: absolute; left: 20px; top: 20px; margin: 0; padding: 5px 12px; background: #ffffff; color: #999999; font-size: 12px; font-weight: 600; letter-spacing: .04em">BEFORE</p></div>
+<div style="position: relative; min-height: 240px; overflow: hidden"><img src="images-2/64ec232396.webp" alt="사용 후 피부 온도를 표현한 얼굴 열화상 연출 이미지. 한쪽 볼이 초록색" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #d3e8df; display: block; object-fit: cover; box-sizing: border-box; color: #999999; font-size: 12px"><p style="position: absolute; left: 20px; top: 20px; margin: 0; padding: 5px 12px; background: #ffffff; color: #999999; font-size: 12px; font-weight: 600; letter-spacing: .04em">AFTER</p></div>
 </div>
 </div>
 </section>
 <section id="pore" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
 <div style="display: grid; grid-template-rows: 1fr 1fr; gap: 8px; background: #ffffff">
-<div style="position: relative; min-height: 240px; overflow: hidden"><img src="images-2/101.webp" alt="사용 전 모공을 표현한 코와 볼 연출 이미지" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; box-sizing: border-box; color: #4c5a55; font-size: 15px"><p style="position: absolute; left: 20px; top: 20px; margin: 0; padding: 5px 12px; background: #ffffff; color: #0c0f0e; font-size: 14px; font-weight: 600; letter-spacing: .04em">BEFORE</p><p style="position: absolute; right: 16px; bottom: 10px; margin: 0; color: #ffffff; font-size: 13px; line-height: 1.5">연출 이미지</p></div>
-<div style="position: relative; min-height: 240px; overflow: hidden"><img src="images-2/102.webp" alt="사용 후 모공을 표현한 코와 볼 연출 이미지" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #d3e8df; display: block; object-fit: cover; box-sizing: border-box; color: #4c5a55; font-size: 15px"><p style="position: absolute; left: 20px; top: 20px; margin: 0; padding: 5px 12px; background: #ffffff; color: #0c0f0e; font-size: 14px; font-weight: 600; letter-spacing: .04em">AFTER</p><p style="position: absolute; right: 16px; bottom: 10px; margin: 0; color: #0c0f0e; font-size: 13px; line-height: 1.5">연출 이미지</p></div>
+<div style="position: relative; min-height: 240px; overflow: hidden"><img src="images-2/24d2d9bbae.webp" alt="사용 전 모공을 표현한 코와 볼 연출 이미지" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; box-sizing: border-box; color: #999999; font-size: 12px"><p style="position: absolute; left: 20px; top: 20px; margin: 0; padding: 5px 12px; background: #ffffff; color: #999999; font-size: 12px; font-weight: 600; letter-spacing: .04em">BEFORE</p><p style="position: absolute; right: 16px; bottom: 10px; margin: 0; color: #ffffff; font-size: 12px; line-height: 1.5">연출 이미지</p></div>
+<div style="position: relative; min-height: 240px; overflow: hidden"><img src="images-2/5d810f5ad0.webp" alt="사용 후 모공을 표현한 코와 볼 연출 이미지" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #d3e8df; display: block; object-fit: cover; box-sizing: border-box; color: #999999; font-size: 12px"><p style="position: absolute; left: 20px; top: 20px; margin: 0; padding: 5px 12px; background: #ffffff; color: #999999; font-size: 12px; font-weight: 600; letter-spacing: .04em">AFTER</p><p style="position: absolute; right: 16px; bottom: 10px; margin: 0; color: #999999; font-size: 12px; line-height: 1.5">연출 이미지</p></div>
 </div>
 <div class="bx" style="background: #f0f6f3; padding: clamp(28px, 3.2vw, 46px); display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: max(630px, 43.75vw); box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 14px">
 
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">PORE CARE</h2>
-<p style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.5">눈에 띄는 모공부터 매끄러운 피부결까지.</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">PORE CARE</h2>
+<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">눈에 띄는 모공부터 매끄러운 피부결까지.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 6px">
-<p style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.5">시원하게 조여 주는 쿨링 피부결 케어</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4c5a55">열감으로 늘어진 피부 컨디션을 차갑게 다잡아, <br>한결 매끈한 결로 정돈해 줍니다.</p>
+<p style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.5">시원하게 조여 주는 쿨링 피부결 케어</p>
+<p style="margin: 0; font-size: 12.8px; line-height: 1.6; color: #999999">열감으로 늘어진 피부 컨디션을 차갑게 다잡아, <br>한결 매끈한 결로 정돈해 줍니다.</p>
 </div>
 <ul style="margin: 0; padding: 0; list-style: none">
-<li style="padding: 11px 0; border-top: 1px solid #b9d6ca; font-size: 16px; line-height: 1.55">메이크업 전 3분 쿨링으로 들뜸 없는 밀착 베이스 준비</li>
-<li style="padding: 11px 0; border-top: 1px solid #b9d6ca; font-size: 16px; line-height: 1.55">열감으로 지친 코·나비존 모공을 시원하고 깔끔하게 정돈</li>
-<li style="padding: 11px 0; border-top: 1px solid #b9d6ca; font-size: 16px; line-height: 1.55">매끄러운 스테인리스 하트 헤드로 자극 부담 없이 부드럽게 밀착</li>
+<li style="padding: 11px 0; border-top: 1px solid #b9d6ca; font-size: 12.8px; line-height: 1.55">메이크업 전 3분 쿨링으로 들뜸 없는 밀착 베이스 준비</li>
+<li style="padding: 11px 0; border-top: 1px solid #b9d6ca; font-size: 12.8px; line-height: 1.55">열감으로 지친 코·나비존 모공을 시원하고 깔끔하게 정돈</li>
+<li style="padding: 11px 0; border-top: 1px solid #b9d6ca; font-size: 12.8px; line-height: 1.55">매끄러운 스테인리스 하트 헤드로 자극 부담 없이 부드럽게 밀착</li>
 </ul>
 </div>
 </div>
 </section>
 <dc-import name="CoolingStick10to17" hint-size="100%,4746px"></dc-import>
-<dc-import name="CoolingStick18to25" hint-size="100%,5104px"></dc-import>
+<dc-import name="CoolingStick18to25" hint-size="100%,5101px"></dc-import>
 </main>
 
 </div>
 <helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&amp;display=swap"></helmet></x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7588}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6851}}'>
 class Component extends DCLogic {
   state = { panel: '', query: '', bag: [0, 0], shot: 0, style: 0, qty: 1, added: false };
   setRef = {};
@@ -318,11 +329,11 @@ class Component extends DCLogic {
     const s = this.state, open = (k) => () => this.setState({ panel: s.panel === k ? '' : k });
     const names = ['[옵션 1]', '[옵션 2]'], cart = s.bag[0] + s.bag[1], q = (s.query || '').trim().toLowerCase();
     const put = (i, d) => () => { const bag = s.bag.slice(); bag[i] = Math.max(0, bag[i] + d); this.setState({ bag, added: false }); };
-    const hit = !q || 'eye patches 아이패치 젤 아이패치'.includes(q), hitBody = !q || 'body patches 바디패치 바디 패치'.includes(q), hitCool = !q || 'cooling stick 쿨링 스틱 쿨링스틱 크라이오 스틱 크라이오스틱 cryo depuff sticks 디퍼프 스틱'.includes(q);
+    const hit = !q || 'eye patches 아이패치 젤 아이패치'.includes(q), hitBody = !q || 'body patches 바디패치 바디 패치'.includes(q), hitCool = !q || 'cooling stick 쿨링 스틱 쿨링스틱 크라이오 스틱 크라이오스틱 cryo depuff sticks 디퍼프 스틱'.includes(q), hitMiyo = !q || 'miyocook 미요쿡 한 포 미역국 미역국밥'.includes(q);
     return {
       shopOpen: s.panel === 'shop', toggleShop: open('shop'), searchOpen: s.panel === 'search', toggleSearch: open('search'),
       accountOpen: s.panel === 'account', toggleAccount: open('account'), cartOpen: s.panel === 'cart', toggleCart: open('cart'),
-      query: s.query, typeQuery: (e) => this.setState({ query: e.target.value }), hit, hitBody, hitCool, miss: !hit && !hitBody && !hitCool,
+      query: s.query, typeQuery: (e) => this.setState({ query: e.target.value }), hit, hitBody, hitCool, hitMiyo, miss: !hit && !hitBody && !hitCool && !hitMiyo,
       cart, cartEmpty: !cart, cartHas: cart > 0,
       lines: names.map((name, i) => ({ name, n: s.bag[i], minus: put(i, -1), plus: put(i, 1) })).filter((l) => l.n)
     };
@@ -335,7 +346,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const s = this.state;
-    const opt = (i) => ({ on: i === s.style, bg: i === s.style ? '#0c0f0e' : '#ffffff', fg: i === s.style ? '#ffffff' : '#0c0f0e', pick: () => this.setState({ style: i, added: false }) });
+    const opt = (i) => ({ on: i === s.style, bg: i === s.style ? '#0c0f0e' : '#ffffff', fg: i === s.style ? '#ffffff' : '#999999', pick: () => this.setState({ style: i, added: false }) });
     return {
       ...this.bar(),
       shotNo: s.shot + 1, gScroll: (e) => { const el = e.currentTarget, n = Math.round(el.scrollLeft / (el.clientWidth || 1)); if (n !== this.state.shot) this.setState({ shot: n }); },

@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&amp;family=Fredoka:wght@500;600&amp;display=swap">
 <style>
 body{margin:0}
-a{color:#0c0f0e}a:hover{color:#2a6b57}
+a{color:#999999}a:hover{color:#2a6b57}
 button{font:inherit;color:inherit;cursor:pointer}
 h1,h2,h3,p{word-break:keep-all;text-wrap:pretty}
 :focus-visible{outline:2px solid #2a6b57;outline-offset:3px}
@@ -22,7 +22,7 @@ h1,h2,h3,p{word-break:keep-all;text-wrap:pretty}
 @media (min-width:761px){.narrow{display:none!important}}
 @media (max-width:911px){.bx{min-height:0!important}}
 .kw p{margin:0;padding-bottom:8px;color:#4a7a6a;cursor:default;background:linear-gradient(#0c0f0e,#0c0f0e) left bottom / 0 4px no-repeat;transition:background-size .35s ease,color .25s ease}
-.kw p:first-child,.kw p:hover{color:#0c0f0e;background-size:100% 4px}
+.kw p:first-child,.kw p:hover{color:#999999;background-size:100% 4px}
 .kw:has(p:hover) p:not(:hover){color:#4a7a6a;background-size:0 4px}
 @media (prefers-reduced-motion:reduce){.kw p{transition:none}}
 @media (max-width:760px){.wide{display:none!important}}
@@ -32,40 +32,50 @@ h1,h2,h3,p{word-break:keep-all;text-wrap:pretty}
 @media (max-width:910px){section>.bx:first-child:not(:only-child){order:1}}
 @media (max-width:889px){section>.bx:only-child>div:first-child:not(:has(img)){order:1}}
 @media (max-width:760px){section{padding-left:0!important;padding-right:0!important;gap:0!important}#review .rail{margin-left:calc(-1 * clamp(28px, 3.6vw, 52px));margin-right:calc(-1 * clamp(28px, 3.6vw, 52px))}main>section:first-child{padding-top:0!important}}
+.top{position:sticky;top:0;z-index:20;background:#ffffff;border-bottom:1px solid #d5e6de;color:#999999}
+@media (max-width:760px){.top{background:transparent;border-bottom-color:transparent;color:#ffffff;text-shadow:0 0 10px rgba(0,0,0,.4)}.top>div:not(.bar){color:#999999;text-shadow:none}main>section:first-child{position:relative}main>section:first-child::before{content:'';position:absolute;z-index:1;left:0;right:0;top:0;height:120px;background:linear-gradient(rgba(0,0,0,.24),rgba(0,0,0,0));pointer-events:none}main{margin-top:-73px}main>section:first-child>div:has(>.rail){min-height:max(128vw,493px)!important}
+@supports (animation-timeline:scroll()){.top{animation:topbar linear both;animation-timeline:scroll(root);animation-range:55vw 100vw}}
+.top:has(.bar [aria-expanded="true"]){animation:none;background:#ffffff;border-bottom-color:#d5e6de;color:#999999;text-shadow:none}}
+@supports not (animation-timeline:scroll()){@media (max-width:760px){.top{position:absolute;left:0;right:0}main{margin-top:0}}}
+@keyframes topbar{to{background:#ffffff;border-bottom-color:#d5e6de;color:#999999;text-shadow:0 0 0 rgba(0,0,0,0)}}
 </style>
 </helmet>
-<div style="background: #ffffff; color: #0c0f0e; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 16px; line-height: 1.65">
-<header style="position: sticky; top: 0; z-index: 20; background: #ffffff; border-bottom: 1px solid #d5e6de">
-<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; height: 72px; padding: 0 clamp(20px, 2.8vw, 40px)">
+<div style="background: #ffffff; color: #999999; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 12.8px; line-height: 1.65">
+<header class="top">
+<div class="bar" style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; height: 72px; padding: 0 clamp(20px, 2.8vw, 40px)">
 <nav aria-label="주 메뉴" style="display: flex; gap: 36px">
-<button type="button" onClick="{{toggleShop}}" aria-expanded="{{shopOpen}}" aria-controls="shop-menu" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 500; letter-spacing: .04em; color: #0c0f0e; text-decoration: none; gap: 8px">SHOP<svg aria-hidden="true" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1l4 4 4-4"></path></svg></button>
-<a class="wide" href="index.html#story" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 500; letter-spacing: .04em; color: #0c0f0e; text-decoration: none">ABOUT</a>
+<button type="button" onClick="{{toggleShop}}" aria-expanded="{{shopOpen}}" aria-controls="shop-menu" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: inherit; text-decoration: none; gap: 8px">SHOP<svg aria-hidden="true" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1l4 4 4-4"></path></svg></button>
+<a class="wide" href="index.html#story" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: inherit; text-decoration: none">ABOUT</a>
 </nav>
 <a href="index.html" aria-label="mymint 홈" style="display: block; padding: 6px 0"><svg aria-hidden="true" viewBox="0 0 1000 264.2" fill="#7fd8b8" style="display: block; overflow: visible; width: 132px; height: auto"><path fill-rule="evenodd" d="M277.6 263.0C255.6 260.2 240.8 252.3 234.8 240.0C225.0 220.1 243.8 192.5 268.0 191.2C276.4 190.8 280.3 191.7 291.1 196.8C303.9 202.8 311.7 203.7 320.0 200.0C329.9 195.7 337.5 182.2 332.7 177.8C331.4 176.7 329.2 176.4 319.8 176.4C301.3 176.4 289.3 172.2 279.3 162.2C273.6 156.5 267.4 145.3 265.5 137.4C263.9 130.6 263.7 130.7 263.1 138.0C261.3 157.4 254.0 178.0 245.4 187.3C230.9 203.2 197.3 200.0 192.0 182.2C189.8 174.7 190.9 166.8 196.9 149.2C204.1 128.1 201.0 117.9 187.6 119.0C174.5 120.0 167.7 129.6 158.9 159.9C151.8 184.0 146.1 191.4 132.2 194.3C120.3 196.8 107.5 192.2 103.1 183.9C98.9 176.2 99.3 170.9 105.3 152.5C111.7 133.0 111.8 125.7 106.0 120.3C103.0 117.4 94.2 117.0 89.1 119.5C80.0 123.9 76.4 130.9 66.7 163.8C59.0 189.7 50.9 197.6 32.1 197.5C16.3 197.5 5.7 192.1 1.9 182.1C-3.7 166.9 8.3 124.2 27.1 92.7C43.1 65.8 62.1 54.0 94.0 51.3C120.2 49.1 137.6 54.8 149.6 69.6C157.9 79.7 159.6 79.8 172.1 69.9C186.8 58.2 201.3 53.5 217.3 55.3C234.4 57.3 246.6 64.6 254.2 77.5C257.3 82.9 261.8 95.3 261.8 98.7C261.8 99.9 262.2 100.8 262.6 100.8C263.0 100.8 263.4 99.6 263.4 98.2C263.4 94.4 265.6 82.5 267.2 77.7C272.1 62.5 280.8 56.0 296.2 55.9C312.0 55.7 322.2 61.5 324.4 71.8C325.2 75.7 325.0 77.5 323.1 86.7C318.9 106.6 320.5 115.1 329.2 119.7C337.8 124.2 348.3 122.0 355.2 114.2C359.4 109.3 362.8 102.1 365.9 91.5C367.3 86.5 369.1 80.1 369.9 77.2C374.5 61.3 388.9 53.8 406.7 58.0C424.6 62.2 428.4 71.2 422.4 94.5C410.6 140.1 380.1 210.2 362.6 232.1C342.7 256.9 313.4 267.6 277.6 263.0ZM925.5 204.1C904.4 201.0 891.2 188.7 887.4 168.8C885.1 156.8 886.2 144.9 891.8 121.6C897.0 100.1 896.6 98.3 884.9 95.2C876.0 92.8 871.8 82.4 875.1 71.2C877.5 63.4 883.8 58.4 892.8 57.3C903.2 56.0 907.0 52.2 909.7 40.4C913.2 25.6 918.0 20.8 931.7 18.7C942.2 17.0 953.1 19.3 957.9 24.1C962.2 28.3 962.9 31.2 962.2 41.2C961.4 53.8 963.1 55.6 976.8 56.3C989.6 57.0 994.1 59.1 997.8 66.2C1001.8 73.9 999.0 88.0 992.4 93.1C987.8 96.6 984.2 97.5 974.6 97.5C955.3 97.6 950.7 100.9 947.1 117.2C944.9 126.9 945.3 133.0 948.3 137.0C951.5 141.1 954.5 141.8 967.5 141.1C990.0 139.9 998.8 146.7 998.8 165.0C998.8 175.2 996.0 181.5 988.4 188.9C975.8 201.2 949.3 207.5 925.5 204.1ZM830.7 198.3C820.6 196.6 813.2 192.0 809.5 185.1C806.5 179.5 807.1 167.5 810.9 154.5C816.7 135.0 815.7 125.4 807.5 121.8C800.4 118.6 791.7 121.1 785.5 128.1C780.9 133.3 778.0 141.0 772.8 161.1C766.4 185.5 763.6 190.8 754.1 195.8C748.8 198.5 736.1 199.3 729.2 197.3C710.4 191.8 708.4 179.7 719.1 136.2C732.9 79.5 750.7 59.5 791.8 54.5C823.4 50.6 850.3 58.4 862.9 75.1C879.4 96.8 883.2 150.7 870.3 178.6C863.3 193.9 848.4 201.3 830.7 198.3ZM420.5 197.1C408.3 193.8 403.3 187.8 403.3 176.3C403.2 165.9 418.2 117.0 427.3 97.6C440.3 70.1 457.9 57.7 488.9 54.5C510.6 52.2 528.7 58.7 539.8 72.8C547.3 82.3 549.8 82.1 563.4 71.2C576.3 60.8 588.1 56.1 601.4 56.1C620.9 56.1 636.0 64.3 644.5 79.7C659.3 106.2 655.3 171.0 637.8 189.0C624.3 202.9 594.5 200.4 586.9 184.8C584.2 179.4 584.4 169.8 587.3 159.8C593.9 137.1 594.5 132.6 591.8 126.6C589.4 121.4 580.5 119.4 574.2 122.7C564.7 127.6 560.1 136.6 552.9 164.5C547.3 186.3 539.3 194.5 523.6 194.7C500.9 194.9 493.8 181.2 502.3 153.8C504.2 147.8 505.9 140.7 506.2 137.9C508.3 116.6 487.4 113.0 478.2 133.1C476.8 136.1 473.8 145.6 471.6 154.1C463.1 185.9 459.2 192.5 446.8 196.6C440.4 198.7 427.4 199.0 420.5 197.1ZM669.6 197.1C656.7 193.0 652.0 184.1 653.8 166.7C655.8 146.3 664.6 84.6 665.9 80.9C670.3 69.3 677.4 64.9 691.9 64.8C709.2 64.7 718.4 72.2 719.3 87.4C720.0 99.0 708.1 171.4 703.6 182.3C699.3 193.1 692.5 197.7 680.6 198.1C675.9 198.3 672.3 197.9 669.6 197.1ZM685.0 57.7C653.5 53.0 648.9 13.0 678.6 2.3C700.5 -5.6 723.4 6.3 725.0 26.4C726.6 46.6 708.0 61.1 685.0 57.7Z"></path></svg></a>
 <div style="display: flex; justify-content: flex-end; gap: 36px">
-<button class="wide" type="button" onClick="{{toggleSearch}}" aria-expanded="{{searchOpen}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 500; letter-spacing: .04em; color: #0c0f0e; text-decoration: none">SEARCH</button>
-<button class="wide" type="button" onClick="{{toggleAccount}}" aria-expanded="{{accountOpen}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 500; letter-spacing: .04em; color: #0c0f0e; text-decoration: none">ACCOUNT</button>
-<button type="button" onClick="{{toggleCart}}" aria-expanded="{{cartOpen}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 500; letter-spacing: .04em; color: #0c0f0e; text-decoration: none">CART ({{cart}})</button>
+<button class="wide" type="button" onClick="{{toggleSearch}}" aria-expanded="{{searchOpen}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: inherit; text-decoration: none">SEARCH</button>
+<button class="wide" type="button" onClick="{{toggleAccount}}" aria-expanded="{{accountOpen}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: inherit; text-decoration: none">ACCOUNT</button>
+<button type="button" onClick="{{toggleCart}}" aria-expanded="{{cartOpen}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: inherit; text-decoration: none">CART ({{cart}})</button>
 </div>
 </div>
 <sc-if value="{{shopOpen}}" hint-placeholder-val="{{ false }}">
 <div id="shop-menu" style="position: absolute; left: 0; right: 0; top: 100%; background: #ffffff; border-top: 1px solid #d5e6de; border-bottom: 1px solid #d5e6de; box-shadow: 0 24px 40px -24px rgba(15, 61, 49, .3)">
 <div style="padding: 28px clamp(20px, 2.8vw, 40px) 32px">
-<div style="display: flex; flex-wrap: wrap; gap: 24px clamp(40px, 6vw, 96px)">
-<a class="zoom" href="eye-patches.html" style="display: flex; align-items: center; gap: 28px; width: fit-content; max-width: 100%; color: #0c0f0e; text-decoration: none">
-<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: clamp(24px, 3vw, 36px); font-weight: 600; letter-spacing: -.035em; line-height: 1.25">EYE PATCHES</span><span style="color: #4c5a55">아이패치 보러 가기</span></span>
+<div style="display: flex; flex-wrap: wrap; gap: 24px clamp(40px, 3vw, 48px)">
+<a class="zoom" href="eye-patches.html" style="display: flex; align-items: center; gap: 28px; width: fit-content; max-width: 100%; color: #999999; text-decoration: none">
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: clamp(19.2px, 2.4vw, 28.8px); font-weight: 600; letter-spacing: -.035em; line-height: 1.25">EYE PATCHES</span><span style="color: #999999">아이패치 보러 가기</span></span>
 <svg aria-hidden="true" width="28" height="16" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 8h26M19 1l7 7-7 7"></path></svg>
 </a>
-<a class="zoom" href="body-patches.html" style="display: flex; align-items: center; gap: 28px; width: fit-content; max-width: 100%; color: #0c0f0e; text-decoration: none">
-<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: clamp(24px, 3vw, 36px); font-weight: 600; letter-spacing: -.035em; line-height: 1.25">BODY PATCHES</span><span style="color: #4c5a55">바디패치 보러 가기</span></span>
+<a class="zoom" href="body-patches.html" style="display: flex; align-items: center; gap: 28px; width: fit-content; max-width: 100%; color: #999999; text-decoration: none">
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: clamp(19.2px, 2.4vw, 28.8px); font-weight: 600; letter-spacing: -.035em; line-height: 1.25">BODY PATCHES</span><span style="color: #999999">바디패치 보러 가기</span></span>
 <svg aria-hidden="true" width="28" height="16" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 8h26M19 1l7 7-7 7"></path></svg>
 </a>
-<a class="zoom" href="cooling-stick.html" style="display: flex; align-items: center; gap: 28px; width: fit-content; max-width: 100%; color: #0c0f0e; text-decoration: none">
-<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: clamp(24px, 3vw, 36px); font-weight: 600; letter-spacing: -.035em; line-height: 1.25">COOLING STICK</span><span style="color: #4c5a55">쿨링 스틱 보러 가기</span></span>
+<a class="zoom" href="cooling-stick.html" style="display: flex; align-items: center; gap: 28px; width: fit-content; max-width: 100%; color: #999999; text-decoration: none">
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: clamp(19.2px, 2.4vw, 28.8px); font-weight: 600; letter-spacing: -.035em; line-height: 1.25">COOLING STICK</span><span style="color: #999999">쿨링 스틱 보러 가기</span></span>
+<svg aria-hidden="true" width="28" height="16" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 8h26M19 1l7 7-7 7"></path></svg>
+</a>
+<a class="zoom" href="miyocook.html" style="display: flex; align-items: center; gap: 28px; width: fit-content; max-width: 100%; color: #999999; text-decoration: none">
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: clamp(19.2px, 2.4vw, 28.8px); font-weight: 600; letter-spacing: -.035em; line-height: 1.25">MIYOCOOK</span><span style="color: #999999">미요쿡 보러 가기</span></span>
 <svg aria-hidden="true" width="28" height="16" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 8h26M19 1l7 7-7 7"></path></svg>
 </a>
 </div>
-<div class="narrow" style="display: flex; gap: 28px; margin-top: 20px; padding-top: 8px; border-top: 1px solid #d5e6de"><button type="button" onClick="{{toggleSearch}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 500; letter-spacing: .04em; color: #0c0f0e; text-decoration: none">SEARCH</button><button type="button" onClick="{{toggleAccount}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 500; letter-spacing: .04em; color: #0c0f0e; text-decoration: none">ACCOUNT</button><a href="index.html#story" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 500; letter-spacing: .04em; color: #0c0f0e; text-decoration: none">ABOUT</a></div>
+<div class="narrow" style="display: flex; gap: 28px; margin-top: 20px; padding-top: 8px; border-top: 1px solid #d5e6de"><button type="button" onClick="{{toggleSearch}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: #999999; text-decoration: none">SEARCH</button><button type="button" onClick="{{toggleAccount}}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: #999999; text-decoration: none">ACCOUNT</button><a href="index.html#story" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: #999999; text-decoration: none">ABOUT</a></div>
 </div>
 </div>
 </sc-if>
@@ -73,32 +83,33 @@ h1,h2,h3,p{word-break:keep-all;text-wrap:pretty}
 <div style="position: absolute; right: 0; top: 100%; background: #ffffff; border-top: 1px solid #d5e6de; box-shadow: 0 24px 40px -24px rgba(12, 15, 14, .3); left: 0">
 <div style="padding: 32px clamp(20px, 2.8vw, 40px) 40px; max-width: 720px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
 <label for="site-search" style="font-weight: 600">무엇을 찾으세요?</label>
-<input id="site-search" type="search" placeholder="제품 이름" value="{{query}}" onChange="{{typeQuery}}" style="width: 100%; box-sizing: border-box; height: 60px; padding: 0 20px; border: 1px solid #0c0f0e; border-radius: 0; font: inherit; font-size: 18px; color: #0c0f0e; background: #ffffff">
-<sc-if value="{{hit}}" hint-placeholder-val="{{ true }}"><a href="eye-patches.html" style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 0; color: #0c0f0e; text-decoration: none; border-bottom: 1px solid #d5e6de"><span style="font-family: Fredoka, 'IBM Plex Sans KR', sans-serif; font-size: 22px; font-weight: 600">EYE PATCHES</span><span style="color: #4c5a55">젤 아이패치</span></a></sc-if>
-<sc-if value="{{hitBody}}" hint-placeholder-val="{{ true }}"><a href="body-patches.html" style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 0; color: #0c0f0e; text-decoration: none; border-bottom: 1px solid #d5e6de"><span style="font-family: Fredoka, 'IBM Plex Sans KR', sans-serif; font-size: 22px; font-weight: 600">BODY PATCHES</span><span style="color: #4c5a55">바디패치</span></a></sc-if>
-<sc-if value="{{hitCool}}" hint-placeholder-val="{{ true }}"><a href="cooling-stick.html" style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 0; color: #0c0f0e; text-decoration: none; border-bottom: 1px solid #d5e6de"><span style="font-family: Fredoka, 'IBM Plex Sans KR', sans-serif; font-size: 22px; font-weight: 600">COOLING STICK</span><span style="color: #4c5a55">쿨링 스틱</span></a></sc-if>
-<sc-if value="{{miss}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #4c5a55">찾는 제품이 없어요. EYE PATCHES, BODY PATCHES, COOLING STICK으로 검색해 보세요.</p></sc-if>
+<input id="site-search" type="search" placeholder="제품 이름" value="{{query}}" onChange="{{typeQuery}}" style="width: 100%; box-sizing: border-box; height: 60px; padding: 0 20px; border: 1px solid #0c0f0e; border-radius: 0; font: inherit; font-size: 16px; color: #999999; background: #ffffff">
+<sc-if value="{{hit}}" hint-placeholder-val="{{ true }}"><a href="eye-patches.html" style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 0; color: #999999; text-decoration: none; border-bottom: 1px solid #d5e6de"><span style="font-family: Fredoka, 'IBM Plex Sans KR', sans-serif; font-size: 17.6px; font-weight: 600">EYE PATCHES</span><span style="color: #999999">젤 아이패치</span></a></sc-if>
+<sc-if value="{{hitBody}}" hint-placeholder-val="{{ true }}"><a href="body-patches.html" style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 0; color: #999999; text-decoration: none; border-bottom: 1px solid #d5e6de"><span style="font-family: Fredoka, 'IBM Plex Sans KR', sans-serif; font-size: 17.6px; font-weight: 600">BODY PATCHES</span><span style="color: #999999">바디패치</span></a></sc-if>
+<sc-if value="{{hitCool}}" hint-placeholder-val="{{ true }}"><a href="cooling-stick.html" style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 0; color: #999999; text-decoration: none; border-bottom: 1px solid #d5e6de"><span style="font-family: Fredoka, 'IBM Plex Sans KR', sans-serif; font-size: 17.6px; font-weight: 600">COOLING STICK</span><span style="color: #999999">쿨링 스틱</span></a></sc-if>
+<sc-if value="{{hitMiyo}}" hint-placeholder-val="{{ true }}"><a href="miyocook.html" style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 0; color: #999999; text-decoration: none; border-bottom: 1px solid #d5e6de"><span style="font-family: Fredoka, 'IBM Plex Sans KR', sans-serif; font-size: 17.6px; font-weight: 600">MIYOCOOK</span><span style="color: #999999">미요쿡 한 포 미역국</span></a></sc-if>
+<sc-if value="{{miss}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #999999">찾는 제품이 없어요. EYE PATCHES, BODY PATCHES, COOLING STICK, MIYOCOOK으로 검색해 보세요.</p></sc-if>
 </div>
 </div>
 </sc-if>
 <sc-if value="{{accountOpen}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; right: 0; top: 100%; background: #ffffff; border-top: 1px solid #d5e6de; box-shadow: 0 24px 40px -24px rgba(12, 15, 14, .3); width: min(100%, 420px); border-radius: 0">
 <div style="padding: 32px clamp(20px, 2.8vw, 40px) 36px; display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.03em; line-height: 1.35">반가워요</p>
-<p style="margin: 0 0 12px; color: #4c5a55">로그인하면 주문 내역과 배송 상태를 볼 수 있어요.</p>
+<p style="margin: 0; font-size: 19.2px; font-weight: 600; letter-spacing: -.03em; line-height: 1.35">반가워요</p>
+<p style="margin: 0 0 12px; color: #999999">로그인하면 주문 내역과 배송 상태를 볼 수 있어요.</p>
 <button type="button" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 0; background: #0c0f0e; color: #ffffff; font-weight: 500; text-decoration: none; border: 0">로그인</button>
-<button type="button" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 0; background: #0c0f0e; color: #ffffff; font-weight: 500; text-decoration: none; border: 0; background: #ffffff; color: #0c0f0e; border: 1px solid #0c0f0e">회원가입</button>
-<a href="#" style="align-self: center; padding: 10px; color: #0c0f0e">비회원 주문 조회</a>
+<button type="button" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 0; background: #0c0f0e; color: #ffffff; font-weight: 500; text-decoration: none; border: 0; background: #ffffff; color: #999999; border: 1px solid #0c0f0e">회원가입</button>
+<a href="#" style="align-self: center; padding: 10px; color: #999999">비회원 주문 조회</a>
 </div>
 </div>
 </sc-if>
 <sc-if value="{{cartOpen}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; right: 0; top: 100%; background: #ffffff; border-top: 1px solid #d5e6de; box-shadow: 0 24px 40px -24px rgba(12, 15, 14, .3); width: min(100%, 480px); border-radius: 0">
 <div style="padding: 32px clamp(20px, 2.8vw, 40px) 36px; display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.03em; line-height: 1.35">장바구니</p>
-<sc-if value="{{cartEmpty}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; color: #4c5a55">아직 담은 제품이 없어요.</p><a href="body-patches.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 0; background: #0c0f0e; color: #ffffff; font-weight: 500; text-decoration: none; border: 0">BODY PATCHES 보러 가기</a></sc-if>
-<sc-for list="{{lines}}" as="l" hint-placeholder-count="0"><div style="display: flex; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid #d5e6de"><span aria-hidden="true" style="flex: none; width: 76px; height: 76px; border-radius: 0; background: #dfeee7"></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-family: Fredoka, 'IBM Plex Sans KR', sans-serif; font-size: 19px; font-weight: 600">BODY PATCHES</span><span style="color: #4c5a55">[가격]</span></span><span style="display: flex; align-items: center; border: 1px solid #0c0f0e; border-radius: 0"><button type="button" aria-label="BODY PATCHES 하나 빼기" onClick="{{l.minus}}" style="width: 44px; height: 44px; border: 0; background: none; font-size: 18px">−</button><span style="min-width: 20px; text-align: center; font-weight: 600">{{l.n}}</span><button type="button" aria-label="BODY PATCHES 하나 더하기" onClick="{{l.plus}}" style="width: 44px; height: 44px; border: 0; background: none; font-size: 18px">+</button></span></div></sc-for>
-<sc-if value="{{cartHas}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 600"><span>합계</span><span>[합계 금액]</span></div><button type="button" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 0; background: #0c0f0e; color: #ffffff; font-weight: 500; text-decoration: none; border: 0; min-height: 60px">주문하기</button></sc-if>
+<p style="margin: 0; font-size: 19.2px; font-weight: 600; letter-spacing: -.03em; line-height: 1.35">장바구니</p>
+<sc-if value="{{cartEmpty}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; color: #999999">아직 담은 제품이 없어요.</p><a href="body-patches.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 0; background: #0c0f0e; color: #ffffff; font-weight: 500; text-decoration: none; border: 0">BODY PATCHES 보러 가기</a></sc-if>
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="0"><div style="display: flex; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid #d5e6de"><span aria-hidden="true" style="flex: none; width: 76px; height: 76px; border-radius: 0; background: #dfeee7"></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-family: Fredoka, 'IBM Plex Sans KR', sans-serif; font-size: 15.2px; font-weight: 600">BODY PATCHES</span><span style="color: #999999">[가격]</span></span><span style="display: flex; align-items: center; border: 1px solid #0c0f0e; border-radius: 0"><button type="button" aria-label="BODY PATCHES 하나 빼기" onClick="{{l.minus}}" style="width: 44px; height: 44px; border: 0; background: none; font-size: 14.4px">−</button><span style="min-width: 20px; text-align: center; font-weight: 600">{{l.n}}</span><button type="button" aria-label="BODY PATCHES 하나 더하기" onClick="{{l.plus}}" style="width: 44px; height: 44px; border: 0; background: none; font-size: 14.4px">+</button></span></div></sc-for>
+<sc-if value="{{cartHas}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; font-size: 14.4px; font-weight: 600"><span>합계</span><span>[합계 금액]</span></div><button type="button" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 0; background: #0c0f0e; color: #ffffff; font-weight: 500; text-decoration: none; border: 0; min-height: 60px">주문하기</button></sc-if>
 </div>
 </div>
 </sc-if>
@@ -107,7 +118,7 @@ h1,h2,h3,p{word-break:keep-all;text-wrap:pretty}
 <section style="padding: 20px clamp(20px, 2.8vw, 40px) 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
 <div style="position: relative; min-height: clamp(420px, 46vw, 700px); border-radius: 0; overflow: hidden; background: #dfeee7">
 <div class="rail" ref="{{gRef}}" onScroll="{{gScroll}}" style="position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory">
-<div style="flex: 0 0 100%; position: relative; scroll-snap-align: start"><img src="images-1/003.webp" alt="배 옆쪽에 별 모양 mymint 바디패치를 붙인 모습" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 0%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div><div style="flex: 0 0 100%; position: relative; scroll-snap-align: start"><img src="images-1/048.webp" alt="배에 별 모양 mymint 바디패치를 붙이고 침대에 누운 모델과 제품 상자" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #d3e8df; display: block; object-fit: cover; object-position: 50% 85%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div><div style="flex: 0 0 100%; position: relative; scroll-snap-align: start"><img src="images-1/013.webp" alt="허벅지에 별 모양 mymint 바디패치를 붙이고 얼음이 담긴 머그컵을 올려둔 모습" style="object-position: 50% 57%; position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div><div style="flex: 0 0 100%; position: relative; scroll-snap-align: start"><img src="images-1/049.webp" alt="배에 별 모양 mymint 바디패치를 붙이고 mymint 짐볼에 기대 모델" style="object-position: 50% 75%; position: absolute; inset: 0; width: 100%; height: 100%; background: #d3e8df; display: block; object-fit: cover; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div style="flex: 0 0 100%; position: relative; scroll-snap-align: start"><img src="images-1/db21843b73.webp" alt="배 옆쪽에 별 모양 mymint 바디패치를 붙인 모습" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 0%; box-sizing: border-box; color: #999999; font-size: 12px"></div><div style="flex: 0 0 100%; position: relative; scroll-snap-align: start"><img src="images-1/b81943773c.webp" alt="배에 별 모양 mymint 바디패치를 붙이고 침대에 누운 모델과 제품 상자" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #d3e8df; display: block; object-fit: cover; object-position: 50% 85%; box-sizing: border-box; color: #999999; font-size: 12px"></div><div style="flex: 0 0 100%; position: relative; scroll-snap-align: start"><img src="images-1/1d2167ad80.webp" alt="허벅지에 별 모양 mymint 바디패치를 붙이고 얼음이 담긴 머그컵을 올려둔 모습" style="object-position: 50% 57%; position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; box-sizing: border-box; color: #999999; font-size: 12px"></div><div style="flex: 0 0 100%; position: relative; scroll-snap-align: start"><img src="images-1/0a52263a4f.webp" alt="배에 별 모양 mymint 바디패치를 붙이고 mymint 짐볼에 기대 모델" style="object-position: 50% 75%; position: absolute; inset: 0; width: 100%; height: 100%; background: #d3e8df; display: block; object-fit: cover; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 </div>
 <div style="position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; justify-content: flex-end; align-items: center"><div style="display: flex; gap: 6px">
 <button type="button" aria-label="제품 사진 이전" onClick="{{gPrev}}" style="width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid #0c0f0e; border-radius: 0; background: #ffffff; padding: 0"><svg aria-hidden="true" width="14" height="11" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 7H2M8 1L2 7l6 6"></path></svg></button>
@@ -117,19 +128,19 @@ h1,h2,h3,p{word-break:keep-all;text-wrap:pretty}
 </div>
 <div style="background: #f0f6f3; border-radius: 0; padding: clamp(24px, 3vw, 44px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h1 style="margin: 0; font-family: Arial, sans-serif; font-size: clamp(42px, 4.8vw, 70px); font-weight: 600; letter-spacing: -.02em; line-height: 1.08">BODY RESET PATCHES</h1>
+<h1 style="margin: 0; font-family: Arial, sans-serif; font-size: clamp(33.6px, 3.84vw, 56px); font-weight: 600; letter-spacing: -.02em; line-height: 1.08">BODY RESET PATCHES</h1>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-weight: 600"><span>마이민트 리셋 바디 패치</span><a href="#review" style="font-weight: 500"><br></a></div>
-<p style="margin: 6px 0 0; font-size: 17px; color: #4c5a55">피부 컨디션을 산뜻하게 정돈하고<br>촉촉 가벼운 바디를 완성하는 마이민트 하이드로겔 바디패치</p>
+<p style="margin: 6px 0 0; font-size: 13.6px; color: #999999">피부 컨디션을 산뜻하게 정돈하고<br>촉촉 가벼운 바디를 완성하는 마이민트 하이드로겔 바디패치</p>
 
 </div>
 <div style="display: flex; flex-direction: column; gap: 20px; border-top: 1px solid #b9d6ca; padding-top: 24px">
 <div style="display: flex; flex-wrap: wrap; gap: 20px 48px">
 <div><p style="margin: 0 0 10px">수량</p>
-<div style="display: flex; align-items: center; border: 1px solid #0c0f0e; border-radius: 0; background: #ffffff"><button type="button" aria-label="수량 줄이기" onClick="{{minus}}" style="width: 48px; height: 48px; border: 0; background: none; font-size: 20px; line-height: 1">−</button><span aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 600">{{qty}}</span><button type="button" aria-label="수량 늘리기" onClick="{{plus}}" style="width: 48px; height: 48px; border: 0; background: none; font-size: 20px; line-height: 1">+</button></div></div>
+<div style="display: flex; align-items: center; border: 1px solid #0c0f0e; border-radius: 0; background: #ffffff"><button type="button" aria-label="수량 줄이기" onClick="{{minus}}" style="width: 48px; height: 48px; border: 0; background: none; font-size: 16px; line-height: 1">−</button><span aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 600">{{qty}}</span><button type="button" aria-label="수량 늘리기" onClick="{{plus}}" style="width: 48px; height: 48px; border: 0; background: none; font-size: 16px; line-height: 1">+</button></div></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<button type="button" onClick="{{buy}}" style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 52px; padding: 0 28px; border: 1px solid #0c0f0e; border-radius: 0; background: #0c0f0e; color: #ffffff; font-weight: 500; font-size: 17px"><span>Buy Now</span></button>
-<button type="button" onClick="{{add}}" style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 52px; padding: 0 28px; border: 1px solid #0c0f0e; border-radius: 0; background: #f0f6f3; color: #0c0f0e; font-weight: 500; font-size: 17px"><sc-if value="{{notAdded}}" hint-placeholder-val="{{ true }}"><span>Add to Cart</span></sc-if><sc-if value="{{added}}" hint-placeholder-val="{{ false }}"><span>장바구니에 담았어요</span></sc-if></button>
+<button type="button" onClick="{{buy}}" style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 52px; padding: 0 28px; border: 1px solid #0c0f0e; border-radius: 0; background: #0c0f0e; color: #ffffff; font-weight: 500; font-size: 13.6px"><span>Buy Now</span></button>
+<button type="button" onClick="{{add}}" style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 52px; padding: 0 28px; border: 1px solid #0c0f0e; border-radius: 0; background: #f0f6f3; color: #999999; font-weight: 500; font-size: 13.6px"><sc-if value="{{notAdded}}" hint-placeholder-val="{{ true }}"><span>Add to Cart</span></sc-if><sc-if value="{{added}}" hint-placeholder-val="{{ false }}"><span>장바구니에 담았어요</span></sc-if></button>
 </div>
 
 </div>
@@ -137,12 +148,12 @@ h1,h2,h3,p{word-break:keep-all;text-wrap:pretty}
 </section>
 <section id="review" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px">
 <div style="background: #f0f6f3; border-radius: 0; padding: clamp(28px, 3.6vw, 52px); overflow: hidden">
-<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 32px"><h2 style="margin: 0; font-size: clamp(28px, 3vw, 42px); font-weight: 600; letter-spacing: -.035em; line-height: 1.25">GET READY WITH MYMINT</h2></div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 32px"><h2 style="margin: 0; font-size: clamp(22.4px, 2.4vw, 33.6px); font-weight: 600; letter-spacing: -.035em; line-height: 1.25; color: #999999">GET READY WITH MYMINT</h2></div>
 <div class="rail" ref="{{vRef}}" onScroll="{{vMove}}" style="display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x proximity">
-<div style="flex: 0 0 max(240px, 29.5%); scroll-snap-align: start; position: relative"><img src="images-1/050.webp" alt="mymint 바디패치 상자와 아이패치, 그린 스무디, 안경, 이어폰이 놓인 모습" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 0; background: #d3e8df; display: block; object-fit: cover; object-position: 50% 44%;"></div>
-<div style="flex: 0 0 max(240px, 29.5%); scroll-snap-align: start; position: relative"><img src="images-1/051.webp" alt="어깨와 팔에 별 모양 mymint 바디패치를 붙이고 머리를 넘기는 모델" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 0; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 42%;"></div>
-<div style="flex: 0 0 max(240px, 29.5%); scroll-snap-align: start; position: relative"><img src="images-1/008.webp" alt="양쪽 종아리에 mymint 바디패치를 붙이고 토슈즈를 신은 무용수" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 0; background: #dfeee7; display: block; object-fit: cover;"></div>
-<div style="flex: 0 0 max(240px, 29.5%); scroll-snap-align: start; position: relative"><img src="images-1/010.webp" alt="팔에 mymint 바디패치를 붙이고 제품 상자를 든 채 거리에 서 있는 모델" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 0; background: #d3e8df; display: block; object-fit: cover; object-position: 50% 40%;"></div>
+<div style="flex: 0 0 max(240px, 29.5%); scroll-snap-align: start; position: relative"><img src="images-1/d597c3df2a.webp" alt="mymint 바디패치 상자와 아이패치, 그린 스무디, 안경, 이어폰이 놓인 모습" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 0; background: #d3e8df; display: block; object-fit: cover; object-position: 50% 44%;"></div>
+<div style="flex: 0 0 max(240px, 29.5%); scroll-snap-align: start; position: relative"><img src="images-1/0f3092a1ae.webp" alt="어깨와 팔에 별 모양 mymint 바디패치를 붙이고 머리를 넘기는 모델" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 0; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 42%;"></div>
+<div style="flex: 0 0 max(240px, 29.5%); scroll-snap-align: start; position: relative"><img src="images-1/f6bc9b890b.webp" alt="양쪽 종아리에 mymint 바디패치를 붙이고 토슈즈를 신은 무용수" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 0; background: #dfeee7; display: block; object-fit: cover;"></div>
+<div style="flex: 0 0 max(240px, 29.5%); scroll-snap-align: start; position: relative"><img src="images-1/08fca94c8e.webp" alt="팔에 mymint 바디패치를 붙이고 제품 상자를 든 채 거리에 서 있는 모델" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 0; background: #d3e8df; display: block; object-fit: cover; object-position: 50% 40%;"></div>
 </div>
 <div style="display: flex; align-items: center; gap: 32px; margin-top: 28px"><div aria-hidden="true" style="flex: 1; height: 3px; border-radius: 0; background: #cfdfd8; overflow: hidden"><div style="height: 100%; width: {{vBar}}; min-width: 25%; border-radius: 0; background: #0c0f0e"></div></div><div style="display: flex; gap: 8px">
 <button type="button" aria-label="사용 사진 이전" onClick="{{vPrev}}" style="width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid #0c0f0e; border-radius: 0; background: none; padding: 0"><svg aria-hidden="true" width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 7H2M8 1L2 7l6 6"></path></svg></button>
@@ -153,26 +164,26 @@ h1,h2,h3,p{word-break:keep-all;text-wrap:pretty}
 <section id="intro" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
 <div class="bx" style="background: #f0f6f3; border-radius: 0; padding: clamp(28px, 3.2vw, 46px); display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: max(630px, 43.75vw); box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">YOUR DAILY DOSE<br>OF BODY CARE.</h2>
-<p style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.5">붙이는 순간 시작되는 <br>나만의 데일리 바디케어.</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">YOUR DAILY DOSE<br>OF BODY CARE.</h2>
+<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">붙이는 순간 시작되는 <br>나만의 데일리 바디케어.</p>
 </div>
-<p style="margin: 0; font-size: 17px; font-weight: 600">MYMINT BODY PATCH</p>
+<p style="margin: 0; font-size: 13.6px; font-weight: 600">MYMINT BODY PATCH</p>
 </div>
-<div style="position: relative; min-height: 380px; border-radius: 0; overflow: hidden"><img src="images-1/052.webp" alt="민트색 운동복을 입고 양팔에 mymint 바디패치를 붙인 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 15%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div style="position: relative; min-height: 380px; border-radius: 0; overflow: hidden"><img src="images-1/a0cc8a17f7.webp" alt="민트색 운동복을 입고 양팔에 mymint 바디패치를 붙인 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 15%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 </section>
 <section id="body-story" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px">
 <div class="bx" style="border-radius: 0; overflow: hidden; background: #a9e5cf; min-height: max(630px, 43.75vw); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr))">
-<div style="position: relative; min-height: 360px"><img src="images-1/053.webp" alt="노트북을 올려둔 채 소파에 지쳐 누워 있는 사람" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 80%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div style="position: relative; min-height: 360px"><img src="images-1/3852e5b5cd.webp" alt="노트북을 올려둔 채 소파에 지쳐 누워 있는 사람" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 80%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 <div style="padding: clamp(28px, 3.2vw, 46px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 26px">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: #0c0f0e">BODY WELLNESS</p>
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">하루가 끝나면 <br>무겁게 느껴지는 몸.</h2>
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #999999">BODY WELLNESS</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">하루가 끝나면 <br>무겁게 느껴지는 몸.</h2>
 </div>
 <div style="width: 100%"><ul style="margin: 0; padding: 0; list-style: none">
-<li style="padding: 12px 0; border-top: 1px solid #6fbf9f; font-size: 17px">장시간 앉아 있어 뻐근하게 느껴지는 어깨</li>
-<li style="padding: 12px 0; border-top: 1px solid #6fbf9f; font-size: 17px">오래 서 있어 무겁게 느껴지는 다리</li>
-<li style="padding: 12px 0; border-top: 1px solid #6fbf9f; font-size: 17px">운동 후 지친 몸</li>
-<li style="padding: 12px 0; border-top: 1px solid #6fbf9f; font-size: 17px">반복되는 일상으로 피로감을 느끼는 신체</li>
+<li style="padding: 12px 0; border-top: 1px solid #6fbf9f; font-size: 13.6px">장시간 앉아 있어 뻐근하게 느껴지는 어깨</li>
+<li style="padding: 12px 0; border-top: 1px solid #6fbf9f; font-size: 13.6px">오래 서 있어 무겁게 느껴지는 다리</li>
+<li style="padding: 12px 0; border-top: 1px solid #6fbf9f; font-size: 13.6px">운동 후 지친 몸</li>
+<li style="padding: 12px 0; border-top: 1px solid #6fbf9f; font-size: 13.6px">반복되는 일상으로 피로감을 느끼는 신체</li>
 </ul></div>
 </div>
 </div>
@@ -180,55 +191,55 @@ h1,h2,h3,p{word-break:keep-all;text-wrap:pretty}
 <section id="why-body-care" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px">
 <div class="bx" style="position: relative; border-radius: 0; overflow: hidden; min-height: max(630px, 43.75vw); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); background: #f0f6f3">
 <div style="padding: clamp(28px, 3.2vw, 46px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 26px"><div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: #0c0f0e">BODY WELLNESS</p>
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">얼굴만큼, 몸에도 <br>매일의 관리가 <br>필요하니까.</h2>
-<p style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.5">스킨케어처럼 자연스럽게 일상에 더하는 바디 웰니스 루틴.</p>
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #999999">BODY WELLNESS</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">얼굴만큼, 몸에도 <br>매일의 관리가 <br>필요하니까.</h2>
+<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">스킨케어처럼 자연스럽게 일상에 더하는 바디 웰니스 루틴.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-size: 17px; color: #4c5a55">아침의 무거움에도, 긴 하루 끝의 묵직함에도 <br>복잡한 과정 없이 필요한 부위에 가볍게 붙여 주세요.</p>
-<p style="margin: 0; font-size: 17px; color: #4c5a55">특별한 날을 위한 케어가 아니라, <br>매일의 컨디션을 정돈하는 가장 조용하고 확실한 습관.</p>
-<p style="margin: 0; font-size: 17px; color: #4c5a55">몸을 돌보는 시간도 이제, 스킨케어처럼 가볍게.</p>
+<p style="margin: 0; font-size: 13.6px; color: #999999">아침의 무거움에도, 긴 하루 끝의 묵직함에도 <br>복잡한 과정 없이 필요한 부위에 가볍게 붙여 주세요.</p>
+<p style="margin: 0; font-size: 13.6px; color: #999999">특별한 날을 위한 케어가 아니라, <br>매일의 컨디션을 정돈하는 가장 조용하고 확실한 습관.</p>
+<p style="margin: 0; font-size: 13.6px; color: #999999">몸을 돌보는 시간도 이제, 스킨케어처럼 가볍게.</p>
 </div>
 </div>
-<div style="position: relative; min-height: 360px"><img src="images-1/054.webp" alt="침대에 엎드려 어깨와 팔에 mymint 바디패치를 붙인 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 37%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div style="position: relative; min-height: 360px"><img src="images-1/ef8d0c88e2.webp" alt="침대에 엎드려 어깨와 팔에 mymint 바디패치를 붙인 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 37%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 </div>
 </section>
 <section id="one-patch" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
-<div style="position: relative; min-height: 380px; border-radius: 0; overflow: hidden"><img src="images-1/055.webp" alt="허벅지에 mymint 바디패치를 붙이고 운동하는 두 사람" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 34%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div style="position: relative; min-height: 380px; border-radius: 0; overflow: hidden"><img src="images-1/00b2c3dd0d.webp" alt="허벅지에 mymint 바디패치를 붙이고 운동하는 두 사람" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 34%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 <div class="bx" style="background: #f0f6f3; border-radius: 0; padding: clamp(28px, 3.2vw, 46px); display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: max(630px, 43.75vw); box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: #4c5a55">BODY WELLNESS</p>
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">복잡한 바디케어 대신, <br>패치 한 장.</h2>
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #999999">BODY WELLNESS</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">복잡한 바디케어 대신, <br>패치 한 장.</h2>
 </div>
-<p style="margin: 0; font-size: 17px; color: #4c5a55">별도의 기기나 복잡한 과정 없이 <br>원하는 부위에 간편하게 부착하는 새로운 셀프케어 방식.</p>
+<p style="margin: 0; font-size: 13.6px; color: #999999">별도의 기기나 복잡한 과정 없이 <br>원하는 부위에 간편하게 부착하는 새로운 셀프케어 방식.</p>
 </div>
 </section>
 <section id="essentials" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
 <div class="bx" style="background: #f0f6f3; border-radius: 0; padding: clamp(28px, 3.2vw, 46px); display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: max(630px, 43.75vw); box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">EVERYDAY BODY<br>ESSENTIALS</h2>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">EVERYDAY BODY<br>ESSENTIALS</h2>
 </div>
-<div class="kw" style="margin: auto 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; font-size: clamp(22px, 2.7vw, 39px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">
+<div class="kw" style="margin: auto 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; font-size: clamp(17.6px, 2.16vw, 31.2px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">
 <p>바디 컨디션 케어</p>
 <p>원하는 부위 집중 관리</p>
 <p>편안한 착용감</p>
 <p>감각적인 시그니처 디자인</p>
 </div>
 </div>
-<div style="position: relative; min-height: 380px; border-radius: 0; overflow: hidden"><img src="images-1/056.webp" alt="민트색 수건을 머리에 두르고 어깨에 mymint 바디패치를 붙인 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 14%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div style="position: relative; min-height: 380px; border-radius: 0; overflow: hidden"><img src="images-1/de5ef0425b.webp" alt="민트색 수건을 머리에 두르고 어깨에 mymint 바디패치를 붙인 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 14%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 </section>
 <section id="formula" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px">
 <div class="bx" style="border-radius: 0; overflow: hidden; background: #a9e5cf; min-height: max(630px, 43.75vw); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr))">
-<div style="position: relative; min-height: 360px"><img src="images-1/057.webp" alt="민트색 mymint 바디패치 상자 세 개를 쌓아 올린 모습" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #ececf2; display: block; object-fit: cover; object-position: 45% 50%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div style="position: relative; min-height: 360px"><img src="images-1/b9682e4837.webp" alt="민트색 mymint 바디패치 상자 세 개를 쌓아 올린 모습" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #ececf2; display: block; object-fit: cover; object-position: 45% 50%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 <div style="padding: clamp(28px, 3.2vw, 46px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 26px">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: #0c0f0e">BODY CARE FORMULA</p>
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">일상 속 바디 컨디션을 <br>고려한 성분 설계.</h2>
-<p style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.5">덜어낼 것은 덜어내고, <br>피부에 필요한 것만 남겼습니다.</p>
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #999999">BODY CARE FORMULA</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">일상 속 바디 컨디션을 <br>고려한 성분 설계.</h2>
+<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">덜어낼 것은 덜어내고, <br>피부에 필요한 것만 남겼습니다.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-size: 17px">오래 머무는 바디패치인 만큼 닿는 순간의 편안함과 균형 잡힌 배합에 집중해, 매일 부담 없이 사용할 수 있는 컨디셔닝 포뮬러를 완성했습니다.</p>
-<p style="margin: 0; font-size: 17px">단순한 부착이 아닌, 피부가 먼저 느끼는 성분 설계.</p>
+<p style="margin: 0; font-size: 13.6px">오래 머무는 바디패치인 만큼 닿는 순간의 편안함과 균형 잡힌 배합에 집중해, 매일 부담 없이 사용할 수 있는 컨디셔닝 포뮬러를 완성했습니다.</p>
+<p style="margin: 0; font-size: 13.6px">단순한 부착이 아닌, 피부가 먼저 느끼는 성분 설계.</p>
 </div>
 
 </div>
@@ -237,52 +248,52 @@ h1,h2,h3,p{word-break:keep-all;text-wrap:pretty}
 <section id="ingredients" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px">
 <div class="bx" style="position: relative; border-radius: 0; overflow: hidden; min-height: max(630px, 43.75vw); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); background: #f0f6f3">
 <div style="padding: clamp(28px, 3.2vw, 46px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 26px"><div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: #0c0f0e">KEY INGREDIENTS</p>
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">자연에서 영감을 받은 <br>5가지 핵심 성분</h2>
-<p style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.5">BOTANICAL &amp; MINERAL COMPLEX</p>
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #999999">KEY INGREDIENTS</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">자연에서 영감을 받은 <br>5가지 핵심 성분</h2>
+<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">BOTANICAL &amp; MINERAL COMPLEX</p>
 </div>
 <ul style="margin: 0; padding: 0; list-style: none">
-<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 17px">마그네슘</li>
-<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 17px">MSM</li>
-<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 17px">커큐민</li>
-<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 17px">멘톨</li>
-<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 17px">아르니카 추출물</li>
+<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 13.6px">마그네슘</li>
+<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 13.6px">MSM</li>
+<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 13.6px">커큐민</li>
+<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 13.6px">멘톨</li>
+<li style="padding: 12px 0; border-top: 1px solid #b9d6ca; font-size: 13.6px">아르니카 추출물</li>
 </ul>
 </div>
-<div style="position: relative; min-height: 360px"><img src="images-1/058.webp" alt="초록 들판을 수확하는 농기계를 위에서 내려다본 모습" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 63%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div style="position: relative; min-height: 360px"><img src="images-1/eec7aa9e03.webp" alt="초록 들판을 수확하는 농기계를 위에서 내려다본 모습" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 63%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 </div>
 </section>
 <section id="material" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
-<div style="position: relative; min-height: 380px; border-radius: 0; overflow: hidden"><img src="images-1/059.webp" alt="민감성 피부 사용 적합성 저자극 테스트 완료 마크. 가상 브랜드 디자인을 위한 예시 이미지이며, 실제 시험 결과가 아닙니다." style="position: absolute; inset: 0; width: 100%; height: 100%; background: #fefefe; display: block; object-fit: cover; object-position: 50% 49.4745%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div style="position: relative; min-height: 380px; border-radius: 0; overflow: hidden"><img src="images-1/672590d2b6.webp" alt="민감성 피부 사용 적합성 저자극 테스트 완료 마크. 가상 브랜드 디자인을 위한 예시 이미지이며, 실제 시험 결과가 아닙니다." style="position: absolute; inset: 0; width: 100%; height: 100%; background: #fefefe; display: block; object-fit: cover; object-position: 50% 49.4745%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 <div class="bx" style="background: #f0f6f3; border-radius: 0; padding: clamp(28px, 3.2vw, 46px); display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: max(630px, 43.75vw); box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: #4c5a55">PATCH MATERIAL</p>
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">피부에 직접 닿는 <br>소재부터 세심하게.</h2>
-<p style="margin: 0; font-size: 20px; font-weight: 500; line-height: 1.5">피부에 닿는 순간부터 떼어내는 순간까지, <br>편안한 사용감을 고려했습니다.</p>
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #999999">PATCH MATERIAL</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">피부에 직접 닿는 <br>소재부터 세심하게.</h2>
+<p style="margin: 0; font-size: 16px; font-weight: 500; line-height: 1.5">피부에 닿는 순간부터 떼어내는 순간까지, <br>편안한 사용감을 고려했습니다.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; font-size: 14px; color: #4c5a55">부드럽고 유연한 소재로 굴곡진 바디 라인에 자연스럽게 밀착되며, <br>일상 속 움직임에도 부담 없이 사용할 수 있도록 설계했습니다.</p>
-<p style="margin: 0; font-size: 14px; color: #4c5a55">밀착감과 유연성, 피부에 닿는 촉감까지.<br>매일의 바디 케어를 위한 섬세한 소재 설계.</p>
+<p style="margin: 0; font-size: 12px; color: #999999">부드럽고 유연한 소재로 굴곡진 바디 라인에 자연스럽게 밀착되며, <br>일상 속 움직임에도 부담 없이 사용할 수 있도록 설계했습니다.</p>
+<p style="margin: 0; font-size: 12px; color: #999999">밀착감과 유연성, 피부에 닿는 촉감까지.<br>매일의 바디 케어를 위한 섬세한 소재 설계.</p>
 </div>
 </div>
 </section>
 <section id="skin-fit" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
 <div class="bx" style="background: #f0f6f3; border-radius: 0; padding: clamp(28px, 3.2vw, 46px); display: flex; flex-direction: column; justify-content: space-between; gap: 26px; min-height: max(630px, 43.75vw); box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: #4c5a55">SKIN FIT</p>
-<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">몸의 움직임과 곡선을 <br>고려한 밀착력.</h2>
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #999999">SKIN FIT</p>
+<h2 style="margin: 0; font-size: clamp(25.6px, 2.88vw, 41.6px); font-weight: 600; letter-spacing: -.04em; line-height: 1.2">몸의 움직임과 곡선을 <br>고려한 밀착력.</h2>
 </div>
-<p style="margin: 0; font-size: 17px; color: #4c5a55">어깨와 팔, 다리 등 굴곡이 있는 신체 부위에도 <br>자연스럽게 부착할 수 있도록 설계.</p>
+<p style="margin: 0; font-size: 13.6px; color: #999999">어깨와 팔, 다리 등 굴곡이 있는 신체 부위에도 <br>자연스럽게 부착할 수 있도록 설계.</p>
 </div>
-<div style="position: relative; min-height: 380px; border-radius: 0; overflow: hidden"><img src="images-2/060.webp" alt="팔꿈치와 허벅지에 mymint 바디패치를 붙이고 로션을 든 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 85%; box-sizing: border-box; color: #4c5a55; font-size: 15px"></div>
+<div style="position: relative; min-height: 380px; border-radius: 0; overflow: hidden"><img src="images-1/a23fdd15f9.webp" alt="팔꿈치와 허벅지에 mymint 바디패치를 붙이고 로션을 든 모델" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 85%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 </section>
 <dc-import name="BodyPatches10to17" hint-size="100%,5424px"></dc-import>
-<dc-import name="BodyPatches18to25" hint-size="100%,5782px"></dc-import>
+<dc-import name="BodyPatches18to25" hint-size="100%,5914px"></dc-import>
 </main>
 
 </div>
 <helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&amp;display=swap"></helmet></x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7588}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7530}}'>
 class Component extends DCLogic {
   state = { panel: '', query: '', bag: [0, 0], shot: 0, style: 0, qty: 1, added: false };
   setRef = {};
@@ -297,11 +308,11 @@ class Component extends DCLogic {
     const s = this.state, open = (k) => () => this.setState({ panel: s.panel === k ? '' : k });
     const names = ['[옵션 1]', '[옵션 2]'], cart = s.bag[0] + s.bag[1], q = (s.query || '').trim().toLowerCase();
     const put = (i, d) => () => { const bag = s.bag.slice(); bag[i] = Math.max(0, bag[i] + d); this.setState({ bag, added: false }); };
-    const hit = !q || 'eye patches 아이패치 젤 아이패치'.includes(q), hitBody = !q || 'body patches 바디패치 바디 패치'.includes(q), hitCool = !q || 'cooling stick 쿨링 스틱 쿨링스틱 크라이오 스틱 크라이오스틱 cryo depuff sticks 디퍼프 스틱'.includes(q);
+    const hit = !q || 'eye patches 아이패치 젤 아이패치'.includes(q), hitBody = !q || 'body patches 바디패치 바디 패치'.includes(q), hitCool = !q || 'cooling stick 쿨링 스틱 쿨링스틱 크라이오 스틱 크라이오스틱 cryo depuff sticks 디퍼프 스틱'.includes(q), hitMiyo = !q || 'miyocook 미요쿡 한 포 미역국 미역국밥'.includes(q);
     return {
       shopOpen: s.panel === 'shop', toggleShop: open('shop'), searchOpen: s.panel === 'search', toggleSearch: open('search'),
       accountOpen: s.panel === 'account', toggleAccount: open('account'), cartOpen: s.panel === 'cart', toggleCart: open('cart'),
-      query: s.query, typeQuery: (e) => this.setState({ query: e.target.value }), hit, hitBody, hitCool, miss: !hit && !hitBody && !hitCool,
+      query: s.query, typeQuery: (e) => this.setState({ query: e.target.value }), hit, hitBody, hitCool, hitMiyo, miss: !hit && !hitBody && !hitCool && !hitMiyo,
       cart, cartEmpty: !cart, cartHas: cart > 0,
       lines: names.map((name, i) => ({ name, n: s.bag[i], minus: put(i, -1), plus: put(i, 1) })).filter((l) => l.n)
     };
@@ -314,7 +325,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const s = this.state;
-    const opt = (i) => ({ on: i === s.style, bg: i === s.style ? '#0c0f0e' : '#ffffff', fg: i === s.style ? '#ffffff' : '#0c0f0e', pick: () => this.setState({ style: i, added: false }) });
+    const opt = (i) => ({ on: i === s.style, bg: i === s.style ? '#0c0f0e' : '#ffffff', fg: i === s.style ? '#ffffff' : '#999999', pick: () => this.setState({ style: i, added: false }) });
     return {
       ...this.bar(),
       shotNo: s.shot + 1, gScroll: (e) => { const el = e.currentTarget, n = Math.round(el.scrollLeft / (el.clientWidth || 1)); if (n !== this.state.shot) this.setState({ shot: n }); },
