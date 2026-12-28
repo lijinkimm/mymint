@@ -30,19 +30,12 @@ h1,h2,h3,p{word-break:keep-all;text-wrap:pretty}
 @media (max-width:910px){section>.bx:first-child:not(:only-child){order:1}}
 @media (max-width:889px){section>.bx:only-child>div:first-child:not(:has(img)){order:1}}
 @media (max-width:760px){section{padding-left:0!important;padding-right:0!important;gap:0!important}#review .rail{margin-left:calc(-1 * clamp(28px, 3.6vw, 52px));margin-right:calc(-1 * clamp(28px, 3.6vw, 52px))}main>section:first-child{padding-top:0!important}}
-.top{position:sticky;top:0;z-index:20;background:transparent;border-bottom:1px solid transparent;color:#ffffff;text-shadow:0 0 10px rgba(0,0,0,.4)}
-.top>div:not(.bar){color:#999999;text-shadow:none}
-main{margin-top:-73px}main>section:first-child{position:relative}
-main>section:first-child::before{content:'';position:absolute;z-index:1;left:0;right:0;top:0;height:120px;background:linear-gradient(rgba(0,0,0,.24),rgba(0,0,0,0));pointer-events:none}
-@supports (animation-timeline:scroll()){.top{animation:topbar linear both;animation-timeline:scroll(root);animation-range:42vw 54vw}@media (max-width:760px){.top{animation-range:55vw 100vw}}}
-.top:has(.bar [aria-expanded="true"]){animation:none;background:#ffffff;border-bottom-color:#d5e6de;color:#999999;text-shadow:none}
-@supports not (animation-timeline:scroll()){.top{position:absolute;left:0;right:0}main{margin-top:0}}
+.top{position:sticky;top:0;z-index:20;background:#ffffff;border-bottom:1px solid #d5e6de;color:#999999}
+@media (max-width:760px){.top{background:transparent;border-bottom-color:transparent;color:#ffffff;text-shadow:0 0 10px rgba(0,0,0,.4)}.top>div:not(.bar){color:#999999;text-shadow:none}main>section:first-child{position:relative}main>section:first-child::before{content:'';position:absolute;z-index:1;left:0;right:0;top:0;height:120px;background:linear-gradient(rgba(0,0,0,.24),rgba(0,0,0,0));pointer-events:none}main{margin-top:-73px}main>section:first-child>div:has(>.rail){min-height:max(128vw,493px)!important}
+@supports (animation-timeline:scroll()){.top{animation:topbar linear both;animation-timeline:scroll(root);animation-range:55vw 100vw}}
+.top:has(.bar [aria-expanded="true"]){animation:none;background:#ffffff;border-bottom-color:#d5e6de;color:#999999;text-shadow:none}}
+@supports not (animation-timeline:scroll()){@media (max-width:760px){.top{position:absolute;left:0;right:0}main{margin-top:0}}}
 @keyframes topbar{to{background:#ffffff;border-bottom-color:#d5e6de;color:#999999;text-shadow:0 0 0 rgba(0,0,0,0)}}
-main>section:first-child{padding:0!important;gap:0!important;grid-template-columns:minmax(0,1fr)!important}
-main>section:first-child>div:has(>.rail){min-height:56.25vw!important}
-@media (max-width:760px){main>section:first-child>div:has(>.rail){min-height:max(128vw,493px)!important}}
-@media (min-width:761px){main>section:first-child>div:last-child{flex-direction:row!important;gap:6vw!important;padding:44px clamp(20px,2.8vw,40px)!important}main>section:first-child>div:last-child>div{flex:1 1 0;min-width:0}main>section:first-child>div:last-child>div:last-child{border-top:0!important;padding-top:0!important}}
-@media (min-width:761px){main>section:first-child .rail>div:nth-child(1) img{object-position:50% 20%!important}main>section:first-child .rail>div:nth-child(2) img{object-position:50% 46%!important}main>section:first-child .rail>div:nth-child(3) img{object-position:50% 64%!important}}
 @media (max-width:760px){.bar nav button{letter-spacing:.01em!important;gap:6px!important}.bar>a svg{width:114px!important}}
 </style>
 </helmet>
@@ -224,7 +217,7 @@ main>section:first-child>div:has(>.rail){min-height:56.25vw!important}
 </div>
 <p style="margin: 0; font-size: 13.6px; color: #999999">시원한 사용감을 통해 경험하는 눈가 리프레시.</p>
 </div>
-<div style="position: relative; min-height: 380px; border-radius: 0; overflow: hidden"><img src="images-1/5221889454.webp" alt="기포가 맺힌 푸른빛 얼음" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 60%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
+<div style="position: relative; min-height: 380px; border-radius: 0; overflow: hidden"><img src="images-1/c22e7a271d.webp" alt="mymint 하이드로겔 아이패치 파우치가 담긴 진열 상자와 낱개 포장" style="position: absolute; inset: 0; width: 100%; height: 100%; background: #dfeee7; display: block; object-fit: cover; object-position: 50% 81%; box-sizing: border-box; color: #999999; font-size: 12px"></div>
 </section>
 <section id="brightening" style="padding: 48px clamp(20px, 2.8vw, 40px) 0; scroll-margin-top: 72px">
 <div class="bx" style="border-radius: 0; overflow: hidden; background: #a9e5cf; min-height: max(630px, 43.75vw); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr))">
@@ -292,7 +285,7 @@ main>section:first-child>div:has(>.rail){min-height:56.25vw!important}
 
 </div>
 <helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&amp;display=swap"></helmet></x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7887}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7529}}'>
 class Component extends DCLogic {
   state = { panel: '', query: '', bag: [0, 0], shot: 0, style: 0, qty: 1, added: false };
   setRef = {};
